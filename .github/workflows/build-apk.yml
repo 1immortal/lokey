@@ -46,12 +46,18 @@ jobs:
           path: dist/lokey-tv.apk
           if-no-files-found: error
 
+      - name: Extract Version
+        id: get_version
+        run: |
+          VERSION=$(grep 'versionName = ' app/build.gradle.kts | head -n 1 | awk -F'"' '{print $2}')
+          echo "VERSION=v$VERSION" >> $GITHUB_OUTPUT
+
       - name: Create or Update GitHub Release
         uses: softprops/action-gh-release@v2
         if: github.ref == 'refs/heads/main'
         with:
-          tag_name: v1.0.6
-          name: "Lokey TV v1.0.6 - Android TV Screen Lock"
+          tag_name: ${{ steps.get_version.outputs.VERSION }}
+          name: "Lokey TV ${{ steps.get_version.outputs.VERSION }} - Android TV Screen Lock"
           body: |
             ### Lokey TV v1.0.6 - Android TV Screen Lock & Parental Control APK
             
