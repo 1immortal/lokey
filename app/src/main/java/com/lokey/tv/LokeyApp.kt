@@ -28,7 +28,7 @@ class LokeyApp : Application() {
         val filter = IntentFilter().apply {
             addAction(android.content.Intent.ACTION_SCREEN_ON)
             addAction(android.content.Intent.ACTION_SCREEN_OFF)
-            addAction(android.content.Intent.ACTION_DREAMING_STOPPED)
+            addAction("android.intent.action.DREAMING_STOPPED")
         }
         registerReceiver(screenStateReceiver, filter)
     }
