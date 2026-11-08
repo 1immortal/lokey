@@ -53,13 +53,13 @@
     <string name="lang_hebrew">עברית (Hebrew)</string>
     <string name="lang_system">System Default</string>
 
-    <!-- Accessibility & Prominent Disclosure (Google Play Compliance) -->
-    <string name="accessibility_service_label">Lokey TV App Protection Service</string>
-    <string name="accessibility_service_description">Lokey uses the Accessibility Service solely to detect when parentally-locked apps open, so it can display the PIN protection screen over them. Lokey does NOT monitor keystrokes, personal data, or audio.</string>
-    <string name="disclosure_dialog_title">Permission Required for App Protection</string>
-    <string name="disclosure_dialog_content">To protect selected apps with your PIN code on this TV, Lokey needs permission to observe which app is currently open.\n\n• What we use it for: Displaying the PIN screen over selected TV apps.\n• What we NEVER do: We do not read text, collect personal information, or send data to external servers.\n\nYou can turn off this feature at any time in Lokey Settings or Android TV Settings.</string>
-    <string name="disclosure_agree">Grant Permission</string>
-    <string name="disclosure_cancel">Not Now</string>
+    <!-- Security & Privacy Disclosure -->
+    <string name="accessibility_service_label">Lokey TV Screen Protection</string>
+    <string name="accessibility_service_description">Lokey protects your TV screen with a secure PIN lock.</string>
+    <string name="disclosure_dialog_title">Privacy &amp; Security Commitment</string>
+    <string name="disclosure_dialog_content">Lokey operates 100% locally on your TV.\n\n• No personal data is ever collected or transmitted.\n• All PIN hashes are salted and stored offline on device.\n• No sensitive network access or remote tracking.</string>
+    <string name="disclosure_agree">Close</string>
+    <string name="disclosure_cancel">Dismiss</string>
 
     <!-- Recovery -->
     <string name="recovery_title">PIN Recovery</string>

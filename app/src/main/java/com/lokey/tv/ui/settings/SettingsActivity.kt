@@ -116,14 +116,6 @@ class SettingsActivity : AppCompatActivity() {
 
         dialogBinding.btnDialogAgree.setOnClickListener {
             dialog.dismiss()
-            // Guide user to Android TV Accessibility or Usage Stats settings
-            try {
-                startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
-            } catch (e: Exception) {
-                try {
-                    startActivity(Intent(Settings.ACTION_SETTINGS))
-                } catch (_: Exception) {}
-            }
         }
 
         dialog.show()

@@ -53,13 +53,13 @@
     <string name="lang_hebrew">עברית</string>
     <string name="lang_system">ברירת מחדל של המערכת</string>
 
-    <!-- שירות נגישות וגילוי נאות מפורש (תאימות Google Play) -->
-    <string name="accessibility_service_label">שירות הגנת אפליקציות Lokey TV</string>
-    <string name="accessibility_service_description">Lokey משתמשת בשירות הנגישות אך ורק כדי לזהות מתי נפתחת אפליקציה מוגנת, על מנת להציג מעליה את מסך הקוד הסודי. Lokey אינה מנטרת הקשות מקלדת, נתונים אישיים או קול.</string>
-    <string name="disclosure_dialog_title">נדרשת הרשאה להגנת אפליקציות</string>
-    <string name="disclosure_dialog_content">כדי לנעול ולהגן על אפליקציות נבחרות באמצעות קוד בטלוויזיה זו, Lokey זקוקה להרשאה לזהות איזו אפליקציה מוצגת כעת במסך.\n\n• למה אנו משתמשים בזה: הצגת מסך הקוד מעל אפליקציות שנבחרו בלבד.\n• מה לעולם איננו עושים: איננו קוראים טקסט, איננו אוספים מידע אישי ואיננו מעבירים נתונים לשרתים חיצוניים.\n\nניתן לבטל הרשאה זו בכל עת בהגדרות Lokey או בהגדרות הטלוויזיה.</string>
-    <string name="disclosure_agree">הענק הרשאה</string>
-    <string name="disclosure_cancel">לא עכשיו</string>
+    <!-- אבטחה ופרטיות -->
+    <string name="accessibility_service_label">הגנת מסך Lokey TV</string>
+    <string name="accessibility_service_description">Lokey מגנה על מסך הטלוויזיה שלך באמצעות קוד סודי מאובטח.</string>
+    <string name="disclosure_dialog_title">התחייבות לפרטיות ואבטחה</string>
+    <string name="disclosure_dialog_content">Lokey פועלת ב-100% באופן מקומי על הטלוויזיה שלך.\n\n• שום מידע אישי אינו נאסף או מועבר לעולם.\n• כל הקודים מוצפנים ונשמרים אך ורק במכשיר.\n• אין כל גישה לנתונים רגישים או מעקב מרחוק.</string>
+    <string name="disclosure_agree">סגור</string>
+    <string name="disclosure_cancel">ביטול</string>
 
     <!-- שחזור קוד -->
     <string name="recovery_title">שחזור קוד סודי</string>

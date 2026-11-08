@@ -20,8 +20,21 @@ android {
         resourceConfigurations += listOf("en", "iw", "he")
     }
 
+    signingConfigs {
+        create("release") {
+            storeFile = file("lokey-release.jks")
+            storePassword = "lokeytvpassword"
+            keyAlias = "lokey"
+            keyPassword = "lokeytvpassword"
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = true
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -30,8 +43,8 @@ android {
             )
         }
         debug {
+            signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = false
-            applicationIdSuffix = ".debug"
         }
     }
 
