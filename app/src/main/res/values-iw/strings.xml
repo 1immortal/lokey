@@ -24,6 +24,8 @@
     <string name="dashboard_desc_unlocked">הגישה לטלוויזיה פתוחה כעת. באפשרותך לנעול את הטלוויזיה ולחסום כל גישה, או לחזור למסך הבית.</string>
     <string name="action_lock_now">🔒 נעל טלוויזיה עכשיו</string>
     <string name="action_exit_home">🚪 חזרה למסך הבית</string>
+    <string name="dashboard_btn_lock_now">@string/action_lock_now</string>
+    <string name="dashboard_btn_exit">@string/action_exit_home</string>
     <string name="lock_engaged_success">הטלוויזיה ננעלה! כל הגישה חסומה עד להקשת הקוד הנכון.</string>
 
     <!-- מסך הגדרה ראשונית -->

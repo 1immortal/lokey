@@ -25,7 +25,6 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
-    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
     <application
         android:name=".LokeyApp"
@@ -95,20 +94,7 @@
                 android:value="TV screen lock state keeper" />
         </service>
 
-        <!-- Device Admin Receiver for optional ADB Device Owner Kiosk lock -->
-        <receiver
-            android:name=".receiver.TvAdminReceiver"
-            android:description="@string/app_tagline"
-            android:exported="true"
-            android:label="@string/app_name"
-            android:permission="android.permission.BIND_DEVICE_ADMIN">
-            <meta-data
-                android:name="android.app.device_admin"
-                android:resource="@xml/device_admin" />
-            <intent-filter>
-                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
-            </intent-filter>
-        </receiver>
+
 
         <!-- Boot & Screen State Receivers -->
         <receiver
