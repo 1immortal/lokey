@@ -60,8 +60,12 @@ class LockScreenActivity : AppCompatActivity() {
         // Lock TV immediately whenever Lokey is launched
         LockStateRepository.lock(this)
 
-        // Keep foreground monitor active
-        TvLockMonitorService.start(this)
+        // Keep foreground monitor active (safely guarded)
+        try {
+            TvLockMonitorService.start(this)
+        } catch (e: Throwable) {
+            Log.w(TAG, "Monitor service start: ${e.message}")
+        }
 
         // Enable show when locked on modern Android TV
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
