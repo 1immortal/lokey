@@ -50,17 +50,16 @@ jobs:
         uses: softprops/action-gh-release@v2
         if: github.ref == 'refs/heads/main'
         with:
-          tag_name: v1.0.2
-          name: "Lokey TV v1.0.2 - Android TV Screen Lock"
+          tag_name: v1.0.3
+          name: "Lokey TV v1.0.3 - Android TV Screen Lock"
           body: |
-            ### Lokey TV v1.0.2 - Android TV Screen Lock & Parental Control APK
+            ### Lokey TV v1.0.3 - Android TV Screen Lock & Parental Control APK
             
-            - **Android 14 FGS Crash Fix**: Fixed `MissingForegroundServiceTypeException` with `specialUse` foreground service type.
-            - **Crash Resilience**: Guarded all background service starts with defensive error handlers.
+            - **Lifecycle & Relaunch Loop Fix**: Prevent recursive activity relaunch when navigating to setup or settings.
+            - **Android 14 FGS Compliance**: Service properly typed with `specialUse`.
             - **Hardened TV Lockdown**: Traps Back button completely via `OnBackPressedDispatcher` and `onKeyDown`.
             - **Screen Pinning / Kiosk Support**: Automatically invokes `startLockTask()` to block system navigation.
             - **Tv Control Center**: Prominent "Lock TV Now" (נעל טלוויזיה עכשיו) button and return to TV Home.
-            - **Re-foregrounding Enforcement**: Automatically pulls Lokey back to front if minimized while locked.
             - **Fixed LTR Keypad**: Always strictly Left-To-Right even in Hebrew RTL locale.
             
             #### Installation via ADB:

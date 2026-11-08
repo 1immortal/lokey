@@ -52,6 +52,7 @@ class LockScreenActivity : AppCompatActivity() {
 
         // Route to first-time setup if no PIN is configured yet
         if (!prefs.isPinConfigured()) {
+            LockStateRepository.unlock(this)
             startActivity(Intent(this, SetupPinActivity::class.java))
             finish()
             return
@@ -115,7 +116,7 @@ class LockScreenActivity : AppCompatActivity() {
     override fun onUserLeaveHint() {
         super.onUserLeaveHint()
         // Prevent escaping to TV Home / Recents while locked
-        if (LockStateRepository.isLocked()) {
+        if (!isFinishing && LockStateRepository.isLocked() && prefs.isPinConfigured()) {
             val intent = Intent(this, LockScreenActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or
                         Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or
@@ -128,7 +129,7 @@ class LockScreenActivity : AppCompatActivity() {
     override fun onStop() {
         super.onStop()
         // If someone minimized the locked activity, pull it back immediately
-        if (LockStateRepository.isLocked()) {
+        if (!isFinishing && LockStateRepository.isLocked() && prefs.isPinConfigured()) {
             val intent = Intent(this, LockScreenActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or
                         Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or
@@ -311,6 +312,7 @@ class LockScreenActivity : AppCompatActivity() {
         binding.btnSettings.setOnClickListener {
             // Verify PIN before opening settings
             if (currentPin.length == pinLength && prefs.verifyPin(currentPin.toString())) {
+                LockStateRepository.unlock(this)
                 startActivity(Intent(this, SettingsActivity::class.java))
             } else {
                 showErrorMessage(getString(R.string.lock_screen_enter_pin))
