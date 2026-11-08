@@ -11,24 +11,24 @@
     android:paddingEnd="@dimen/tv_overscan_horizontal"
     android:paddingBottom="@dimen/tv_overscan_vertical">
 
-    <!-- Header -->
+    <!-- Top App Bar / Header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
-        <ImageView
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:contentDescription="@null"
-            android:src="@drawable/ic_lock"
-            app:tint="@color/tv_focus_stroke" />
+        <Button
+            android:id="@+id/btnBack"
+            style="@style/Widget.LokeyTv.ActionButton"
+            android:layout_height="48dp"
+            android:text="@string/action_settings"
+            android:textSize="15sp" />
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
+            android:layout_marginStart="20dp"
             android:layout_weight="1"
             android:orientation="vertical">
 
@@ -39,38 +39,40 @@
                 android:fontFamily="sans-serif-medium"
                 android:text="@string/schedule_title"
                 android:textColor="@color/tv_text_primary"
-                android:textSize="24sp" />
+                android:textSize="26sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tvScheduleSubtitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
+                android:fontFamily="sans-serif"
                 android:text="@string/schedule_subtitle"
                 android:textColor="@color/tv_text_secondary"
-                android:textSize="13sp" />
+                android:textSize="14sp" />
         </LinearLayout>
 
-        <!-- Master Enable Card -->
+        <!-- Master Switch Card -->
         <LinearLayout
             android:id="@+id/cardMasterScheduleToggle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="16dp"
             android:background="@drawable/card_background_selector"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingStart="16dp"
-            android:paddingTop="8dp"
-            android:paddingEnd="16dp"
-            android:paddingBottom="8dp">
+            android:paddingStart="18dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="10dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="12dp"
+                android:fontFamily="sans-serif-medium"
                 android:text="@string/schedule_master_enable"
                 android:textColor="@color/tv_text_primary"
                 android:textSize="15sp"
@@ -83,14 +85,9 @@
                 android:clickable="false"
                 android:focusable="false" />
         </LinearLayout>
-
-        <Button
-            android:id="@+id/btnBack"
-            style="@style/Widget.LokeyTv.ActionButton"
-            android:text="@string/action_settings" />
     </LinearLayout>
 
-    <!-- Main Content Horizontal Split: Days List (Left) + Day Editor (Right) -->
+    <!-- Main Content Horizontal Split: Days List (Side) + Day Editor (Main) -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -98,15 +95,16 @@
         android:layout_weight="1"
         android:orientation="horizontal">
 
-        <!-- Left Column: Days List (Scrollable) -->
+        <!-- Column 1: Days of Week List -->
         <ScrollView
             android:layout_width="260dp"
             android:layout_height="match_parent"
             android:clipToPadding="false"
-            android:fadeScrollbars="false">
+            android:fadeScrollbars="false"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp">
 
             <LinearLayout
-                android:id="@+id/layoutDaysList"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
@@ -117,7 +115,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"
-                    android:background="@drawable/card_background_selector"
+                    android:background="@drawable/card_inner_selector"
                     android:clickable="true"
                     android:focusable="true"
                     android:orientation="vertical"
@@ -127,6 +125,7 @@
                         android:id="@+id/tvDayNameSun"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
                         android:text="@string/schedule_day_sunday"
                         android:textColor="@color/tv_text_primary"
                         android:textSize="16sp"
@@ -136,9 +135,10 @@
                         android:id="@+id/tvDayStatusSun"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="sans-serif"
                         android:textColor="@color/tv_text_secondary"
-                        android:textSize="12sp"
+                        android:textSize="13sp"
                         tools:text="21:00 - 07:00" />
                 </LinearLayout>
 
@@ -148,7 +148,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"
-                    android:background="@drawable/card_background_selector"
+                    android:background="@drawable/card_inner_selector"
                     android:clickable="true"
                     android:focusable="true"
                     android:orientation="vertical"
@@ -158,6 +158,7 @@
                         android:id="@+id/tvDayNameMon"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
                         android:text="@string/schedule_day_monday"
                         android:textColor="@color/tv_text_primary"
                         android:textSize="16sp"
@@ -167,9 +168,10 @@
                         android:id="@+id/tvDayStatusMon"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="sans-serif"
                         android:textColor="@color/tv_text_secondary"
-                        android:textSize="12sp"
+                        android:textSize="13sp"
                         tools:text="21:00 - 07:00" />
                 </LinearLayout>
 
@@ -179,7 +181,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"
-                    android:background="@drawable/card_background_selector"
+                    android:background="@drawable/card_inner_selector"
                     android:clickable="true"
                     android:focusable="true"
                     android:orientation="vertical"
@@ -189,6 +191,7 @@
                         android:id="@+id/tvDayNameTue"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
                         android:text="@string/schedule_day_tuesday"
                         android:textColor="@color/tv_text_primary"
                         android:textSize="16sp"
@@ -198,9 +201,10 @@
                         android:id="@+id/tvDayStatusTue"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="sans-serif"
                         android:textColor="@color/tv_text_secondary"
-                        android:textSize="12sp"
+                        android:textSize="13sp"
                         tools:text="21:00 - 07:00" />
                 </LinearLayout>
 
@@ -210,7 +214,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"
-                    android:background="@drawable/card_background_selector"
+                    android:background="@drawable/card_inner_selector"
                     android:clickable="true"
                     android:focusable="true"
                     android:orientation="vertical"
@@ -220,6 +224,7 @@
                         android:id="@+id/tvDayNameWed"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
                         android:text="@string/schedule_day_wednesday"
                         android:textColor="@color/tv_text_primary"
                         android:textSize="16sp"
@@ -229,9 +234,10 @@
                         android:id="@+id/tvDayStatusWed"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="sans-serif"
                         android:textColor="@color/tv_text_secondary"
-                        android:textSize="12sp"
+                        android:textSize="13sp"
                         tools:text="21:00 - 07:00" />
                 </LinearLayout>
 
@@ -241,7 +247,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"
-                    android:background="@drawable/card_background_selector"
+                    android:background="@drawable/card_inner_selector"
                     android:clickable="true"
                     android:focusable="true"
                     android:orientation="vertical"
@@ -251,6 +257,7 @@
                         android:id="@+id/tvDayNameThu"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
                         android:text="@string/schedule_day_thursday"
                         android:textColor="@color/tv_text_primary"
                         android:textSize="16sp"
@@ -260,9 +267,10 @@
                         android:id="@+id/tvDayStatusThu"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="sans-serif"
                         android:textColor="@color/tv_text_secondary"
-                        android:textSize="12sp"
+                        android:textSize="13sp"
                         tools:text="21:00 - 07:00" />
                 </LinearLayout>
 
@@ -272,7 +280,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"
-                    android:background="@drawable/card_background_selector"
+                    android:background="@drawable/card_inner_selector"
                     android:clickable="true"
                     android:focusable="true"
                     android:orientation="vertical"
@@ -282,6 +290,7 @@
                         android:id="@+id/tvDayNameFri"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
                         android:text="@string/schedule_day_friday"
                         android:textColor="@color/tv_text_primary"
                         android:textSize="16sp"
@@ -291,9 +300,10 @@
                         android:id="@+id/tvDayStatusFri"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="sans-serif"
                         android:textColor="@color/tv_text_secondary"
-                        android:textSize="12sp"
+                        android:textSize="13sp"
                         tools:text="21:00 - 07:00" />
                 </LinearLayout>
 
@@ -303,7 +313,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"
-                    android:background="@drawable/card_background_selector"
+                    android:background="@drawable/card_inner_selector"
                     android:clickable="true"
                     android:focusable="true"
                     android:orientation="vertical"
@@ -313,6 +323,7 @@
                         android:id="@+id/tvDayNameSat"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
                         android:text="@string/schedule_day_saturday"
                         android:textColor="@color/tv_text_primary"
                         android:textSize="16sp"
@@ -322,16 +333,17 @@
                         android:id="@+id/tvDayStatusSat"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="sans-serif"
                         android:textColor="@color/tv_text_secondary"
-                        android:textSize="12sp"
+                        android:textSize="13sp"
                         tools:text="21:00 - 07:00" />
                 </LinearLayout>
 
             </LinearLayout>
         </ScrollView>
 
-        <!-- Right Column: Selected Day Editor -->
+        <!-- Column 2: Selected Day Editor -->
         <androidx.cardview.widget.CardView
             android:id="@+id/cardDayEditor"
             android:layout_width="0dp"
@@ -340,12 +352,13 @@
             android:layout_weight="1"
             app:cardBackgroundColor="@color/tv_surface"
             app:cardCornerRadius="@dimen/tv_card_corner_radius"
-            app:cardElevation="6dp">
+            app:cardElevation="8dp">
 
             <ScrollView
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:clipToPadding="false"
+                android:fadeScrollbars="false"
                 android:padding="24dp">
 
                 <LinearLayout
@@ -353,17 +366,20 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
-                    <!-- Day Title and Enable Toggle -->
+                    <!-- Day Header Card with Toggle Switch -->
                     <LinearLayout
                         android:id="@+id/cardDayEnable"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/card_background_selector"
+                        android:background="@drawable/card_inner_selector"
                         android:clickable="true"
                         android:focusable="true"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
-                        android:padding="16dp">
+                        android:paddingStart="20dp"
+                        android:paddingTop="14dp"
+                        android:paddingEnd="20dp"
+                        android:paddingBottom="14dp">
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -375,15 +391,17 @@
                                 android:id="@+id/tvSelectedDayTitle"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif-medium"
                                 android:text="@string/schedule_day_sunday"
                                 android:textColor="@color/tv_text_primary"
-                                android:textSize="20sp"
+                                android:textSize="22sp"
                                 android:textStyle="bold" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="4dp"
+                                android:layout_marginTop="2dp"
+                                android:fontFamily="sans-serif"
                                 android:text="@string/schedule_day_enable"
                                 android:textColor="@color/tv_text_secondary"
                                 android:textSize="14sp" />
@@ -402,6 +420,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="20dp"
+                        android:fontFamily="sans-serif-medium"
                         android:text="@string/schedule_lock_time_label"
                         android:textColor="@color/tv_focus_stroke"
                         android:textSize="16sp"
@@ -418,53 +437,74 @@
                             android:id="@+id/tvLockTimeDisplay"
                             android:layout_width="140dp"
                             android:layout_height="wrap_content"
-                            android:background="@drawable/card_background_selector"
+                            android:background="@drawable/bg_pin_dots_container"
+                            android:fontFamily="sans-serif-medium"
+                            android:fontFeatureSettings="tnum"
                             android:gravity="center"
-                            android:padding="10dp"
+                            android:paddingTop="12dp"
+                            android:paddingBottom="12dp"
                             android:textColor="@color/tv_text_primary"
-                            android:textSize="26sp"
+                            android:textSize="32sp"
                             android:textStyle="bold"
                             tools:text="21:00" />
 
                         <Button
                             android:id="@+id/btnLockHourPlus"
                             style="@style/Widget.LokeyTv.ActionButton"
-                            android:layout_marginStart="12dp"
+                            android:layout_height="48dp"
+                            android:layout_marginStart="10dp"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp"
                             android:text="@string/schedule_plus_hour"
                             android:textSize="13sp" />
 
                         <Button
                             android:id="@+id/btnLockHourMinus"
                             style="@style/Widget.LokeyTv.ActionButton"
-                            android:layout_marginStart="8dp"
+                            android:layout_height="48dp"
+                            android:layout_marginStart="6dp"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp"
                             android:text="@string/schedule_minus_hour"
                             android:textSize="13sp" />
 
                         <Button
                             android:id="@+id/btnLockMinPlus"
                             style="@style/Widget.LokeyTv.ActionButton"
-                            android:layout_marginStart="8dp"
+                            android:layout_height="48dp"
+                            android:layout_marginStart="6dp"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp"
                             android:text="@string/schedule_plus_min"
                             android:textSize="13sp" />
 
                         <Button
                             android:id="@+id/btnLockMinMinus"
                             style="@style/Widget.LokeyTv.ActionButton"
-                            android:layout_marginStart="8dp"
+                            android:layout_height="48dp"
+                            android:layout_marginStart="6dp"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp"
                             android:text="@string/schedule_minus_min"
                             android:textSize="13sp" />
 
                         <Button
                             android:id="@+id/btnLockMinPlusOne"
                             style="@style/Widget.LokeyTv.ActionButton"
-                            android:layout_marginStart="8dp"
+                            android:layout_height="48dp"
+                            android:layout_marginStart="6dp"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp"
                             android:text="@string/schedule_plus_1min"
                             android:textSize="13sp" />
 
                         <Button
                             android:id="@+id/btnLockMinMinusOne"
                             style="@style/Widget.LokeyTv.ActionButton"
-                            android:layout_marginStart="8dp"
+                            android:layout_height="48dp"
+                            android:layout_marginStart="6dp"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp"
                             android:text="@string/schedule_minus_1min"
                             android:textSize="13sp" />
                     </LinearLayout>
@@ -474,6 +514,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="20dp"
+                        android:fontFamily="sans-serif-medium"
                         android:text="@string/schedule_unlock_time_label"
                         android:textColor="@color/tv_success"
                         android:textSize="16sp"
@@ -490,53 +531,74 @@
                             android:id="@+id/tvUnlockTimeDisplay"
                             android:layout_width="140dp"
                             android:layout_height="wrap_content"
-                            android:background="@drawable/card_background_selector"
+                            android:background="@drawable/bg_pin_dots_container"
+                            android:fontFamily="sans-serif-medium"
+                            android:fontFeatureSettings="tnum"
                             android:gravity="center"
-                            android:padding="10dp"
+                            android:paddingTop="12dp"
+                            android:paddingBottom="12dp"
                             android:textColor="@color/tv_text_primary"
-                            android:textSize="26sp"
+                            android:textSize="32sp"
                             android:textStyle="bold"
                             tools:text="07:00" />
 
                         <Button
                             android:id="@+id/btnUnlockHourPlus"
                             style="@style/Widget.LokeyTv.ActionButton"
-                            android:layout_marginStart="12dp"
+                            android:layout_height="48dp"
+                            android:layout_marginStart="10dp"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp"
                             android:text="@string/schedule_plus_hour"
                             android:textSize="13sp" />
 
                         <Button
                             android:id="@+id/btnUnlockHourMinus"
                             style="@style/Widget.LokeyTv.ActionButton"
-                            android:layout_marginStart="8dp"
+                            android:layout_height="48dp"
+                            android:layout_marginStart="6dp"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp"
                             android:text="@string/schedule_minus_hour"
                             android:textSize="13sp" />
 
                         <Button
                             android:id="@+id/btnUnlockMinPlus"
                             style="@style/Widget.LokeyTv.ActionButton"
-                            android:layout_marginStart="8dp"
+                            android:layout_height="48dp"
+                            android:layout_marginStart="6dp"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp"
                             android:text="@string/schedule_plus_min"
                             android:textSize="13sp" />
 
                         <Button
                             android:id="@+id/btnUnlockMinMinus"
                             style="@style/Widget.LokeyTv.ActionButton"
-                            android:layout_marginStart="8dp"
+                            android:layout_height="48dp"
+                            android:layout_marginStart="6dp"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp"
                             android:text="@string/schedule_minus_min"
                             android:textSize="13sp" />
 
                         <Button
                             android:id="@+id/btnUnlockMinPlusOne"
                             style="@style/Widget.LokeyTv.ActionButton"
-                            android:layout_marginStart="8dp"
+                            android:layout_height="48dp"
+                            android:layout_marginStart="6dp"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp"
                             android:text="@string/schedule_plus_1min"
                             android:textSize="13sp" />
 
                         <Button
                             android:id="@+id/btnUnlockMinMinusOne"
                             style="@style/Widget.LokeyTv.ActionButton"
-                            android:layout_marginStart="8dp"
+                            android:layout_height="48dp"
+                            android:layout_marginStart="6dp"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp"
                             android:text="@string/schedule_minus_1min"
                             android:textSize="13sp" />
                     </LinearLayout>

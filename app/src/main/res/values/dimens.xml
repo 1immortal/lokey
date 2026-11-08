@@ -1,30 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- TV 10-foot UI Dimensions & Overscan Safe Padding (5% safe area) -->
-    <dimen name="tv_overscan_horizontal">48dp</dimen>
+    <dimen name="tv_overscan_horizontal">52dp</dimen>
     <dimen name="tv_overscan_vertical">36dp</dimen>
 
-    <!-- Keypad & Touch/Remote Targets (Minimum 48dp, recommended 72dp for TV) -->
-    <dimen name="tv_keypad_button_width">80dp</dimen>
-    <dimen name="tv_keypad_button_height">72dp</dimen>
-    <dimen name="tv_keypad_gap">16dp</dimen>
-    <dimen name="tv_keypad_corner_radius">14dp</dimen>
-    <dimen name="tv_keypad_stroke_width">3dp</dimen>
+    <!-- Keypad Targets (Standard TV remote D-Pad sizing) -->
+    <dimen name="tv_keypad_button_width">86dp</dimen>
+    <dimen name="tv_keypad_button_height">74dp</dimen>
+    <dimen name="tv_keypad_gap">14dp</dimen>
+    <dimen name="tv_keypad_corner_radius">16dp</dimen>
+    <dimen name="tv_keypad_stroke_width">2.5dp</dimen>
 
     <!-- PIN Indicators -->
-    <dimen name="tv_pin_dot_size">20dp</dimen>
+    <dimen name="tv_pin_dot_size">18dp</dimen>
     <dimen name="tv_pin_dot_margin">12dp</dimen>
 
     <!-- Typography for 10-foot TV Experience -->
-    <dimen name="tv_text_clock">56sp</dimen>
-    <dimen name="tv_text_date">18sp</dimen>
+    <dimen name="tv_text_clock">68sp</dimen>
+    <dimen name="tv_text_date">17sp</dimen>
     <dimen name="tv_text_title">32sp</dimen>
-    <dimen name="tv_text_subtitle">18sp</dimen>
-    <dimen name="tv_text_keypad">28sp</dimen>
+    <dimen name="tv_text_subtitle">17sp</dimen>
+    <dimen name="tv_text_keypad">30sp</dimen>
     <dimen name="tv_text_button">16sp</dimen>
     <dimen name="tv_text_body">16sp</dimen>
 
-    <!-- Cards & Focus Elements -->
-    <dimen name="tv_card_corner_radius">16dp</dimen>
-    <dimen name="tv_card_padding">20dp</dimen>
+    <!-- Concentric Radii for Visual Coherence (outer = inner + padding) -->
+    <dimen name="tv_card_corner_radius">24dp</dimen>
+    <dimen name="tv_inner_corner_radius">14dp</dimen>
+    <dimen name="tv_pill_corner_radius">50dp</dimen>
+    <dimen name="tv_card_padding">22dp</dimen>
 </resources>

@@ -18,28 +18,46 @@
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
-        <ImageView
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:contentDescription="@null"
-            android:src="@drawable/ic_settings"
-            app:tint="@color/tv_focus_stroke" />
-
-        <TextView
-            android:id="@+id/tvSettingsTitle"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_weight="1"
-            android:fontFamily="sans-serif-medium"
-            android:text="@string/settings_title"
-            android:textColor="@color/tv_text_primary"
-            android:textSize="@dimen/tv_text_title" />
-
         <Button
             android:id="@+id/btnBackToLock"
             style="@style/Widget.LokeyTv.ActionButton"
-            android:text="@string/lock_screen_title" />
+            android:layout_height="48dp"
+            android:text="@string/lock_screen_title"
+            android:textSize="15sp" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvSettingsTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/settings_title"
+                android:textColor="@color/tv_text_primary"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="sans-serif"
+                android:text="@string/app_tagline"
+                android:textColor="@color/tv_text_secondary"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <ImageView
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_settings"
+            app:tint="@color/tv_focus_stroke" />
     </LinearLayout>
 
     <ScrollView
@@ -53,18 +71,20 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingBottom="24dp">
 
             <!-- Security Section -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:layout_marginBottom="8dp"
+                android:layout_marginBottom="12dp"
                 android:fontFamily="sans-serif-medium"
                 android:text="@string/settings_section_security"
                 android:textColor="@color/tv_focus_stroke"
-                android:textSize="20sp" />
+                android:textSize="18sp"
+                android:textStyle="bold" />
 
             <!-- Change PIN Card -->
             <LinearLayout
@@ -75,8 +95,17 @@
                 android:background="@drawable/card_background_selector"
                 android:clickable="true"
                 android:focusable="true"
+                android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:padding="@dimen/tv_card_padding">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="16dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_lock"
+                    app:tint="@color/tv_focus_stroke" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -87,27 +116,34 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
                         android:text="@string/settings_change_pin"
                         android:textColor="@color/tv_text_primary"
-                        android:textSize="@dimen/tv_text_body"
+                        android:textSize="18sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
+                        android:fontFamily="sans-serif"
                         android:text="@string/setup_subtitle"
                         android:textColor="@color/tv_text_secondary"
                         android:textSize="14sp" />
                 </LinearLayout>
 
-                <ImageView
-                    android:layout_width="28dp"
-                    android:layout_height="28dp"
-                    android:layout_gravity="center_vertical"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_lock"
-                    app:tint="@color/tv_text_secondary" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_badge_rounded"
+                    android:fontFamily="sans-serif-medium"
+                    android:paddingStart="14dp"
+                    android:paddingTop="6dp"
+                    android:paddingEnd="14dp"
+                    android:paddingBottom="6dp"
+                    android:text="PIN"
+                    android:textColor="@color/tv_focus_stroke"
+                    android:textSize="13sp" />
             </LinearLayout>
 
             <!-- Lock On Boot Toggle Card -->
@@ -119,8 +155,17 @@
                 android:background="@drawable/card_background_selector"
                 android:clickable="true"
                 android:focusable="true"
+                android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:padding="@dimen/tv_card_padding">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="16dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_shield"
+                    app:tint="@color/tv_accent_cyan" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -131,15 +176,17 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
                         android:text="@string/settings_lock_on_boot"
                         android:textColor="@color/tv_text_primary"
-                        android:textSize="@dimen/tv_text_body"
+                        android:textSize="18sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
+                        android:fontFamily="sans-serif"
                         android:text="@string/settings_lock_on_boot_desc"
                         android:textColor="@color/tv_text_secondary"
                         android:textSize="14sp" />
@@ -149,7 +196,6 @@
                     android:id="@+id/switchLockOnBoot"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center_vertical"
                     android:clickable="false"
                     android:focusable="false" />
             </LinearLayout>
@@ -163,8 +209,17 @@
                 android:background="@drawable/card_background_selector"
                 android:clickable="true"
                 android:focusable="true"
+                android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:padding="@dimen/tv_card_padding">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="16dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_lock"
+                    app:tint="@color/tv_accent_blue" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -175,15 +230,17 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
                         android:text="@string/settings_lock_on_wake"
                         android:textColor="@color/tv_text_primary"
-                        android:textSize="@dimen/tv_text_body"
+                        android:textSize="18sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
+                        android:fontFamily="sans-serif"
                         android:text="@string/settings_lock_on_wake_desc"
                         android:textColor="@color/tv_text_secondary"
                         android:textSize="14sp" />
@@ -193,7 +250,6 @@
                     android:id="@+id/switchLockOnWake"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center_vertical"
                     android:clickable="false"
                     android:focusable="false" />
             </LinearLayout>
@@ -203,12 +259,21 @@
                 android:id="@+id/cardWeeklySchedule"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
+                android:layout_marginBottom="16dp"
                 android:background="@drawable/card_background_selector"
                 android:clickable="true"
                 android:focusable="true"
+                android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:padding="@dimen/tv_card_padding">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="16dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_settings"
+                    app:tint="@color/tv_success" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -219,9 +284,10 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
                         android:text="@string/settings_schedule_card_title"
                         android:textColor="@color/tv_text_primary"
-                        android:textSize="@dimen/tv_text_body"
+                        android:textSize="18sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -229,30 +295,36 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
+                        android:fontFamily="sans-serif"
                         android:text="@string/settings_schedule_card_desc"
                         android:textColor="@color/tv_text_secondary"
                         android:textSize="14sp" />
                 </LinearLayout>
 
-                <ImageView
-                    android:layout_width="28dp"
-                    android:layout_height="28dp"
-                    android:layout_gravity="center_vertical"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_lock"
-                    app:tint="@color/tv_focus_stroke" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_badge_rounded"
+                    android:fontFamily="sans-serif-medium"
+                    android:paddingStart="14dp"
+                    android:paddingTop="6dp"
+                    android:paddingEnd="14dp"
+                    android:paddingBottom="6dp"
+                    android:text="⏰"
+                    android:textSize="16sp" />
             </LinearLayout>
 
             <!-- Section: Language & Preferences -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:layout_marginBottom="8dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="12dp"
                 android:fontFamily="sans-serif-medium"
                 android:text="@string/settings_section_preferences"
                 android:textColor="@color/tv_focus_stroke"
-                android:textSize="20sp" />
+                android:textSize="18sp"
+                android:textStyle="bold" />
 
             <!-- Language Switcher Card -->
             <LinearLayout
@@ -263,6 +335,7 @@
                 android:background="@drawable/card_background_selector"
                 android:clickable="true"
                 android:focusable="true"
+                android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:padding="@dimen/tv_card_padding">
 
@@ -275,9 +348,10 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
                         android:text="@string/settings_language"
                         android:textColor="@color/tv_text_primary"
-                        android:textSize="@dimen/tv_text_body"
+                        android:textSize="18sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -285,6 +359,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
+                        android:fontFamily="sans-serif"
                         android:text="@string/lang_system"
                         android:textColor="@color/tv_text_secondary"
                         android:textSize="14sp" />
@@ -293,11 +368,15 @@
                 <TextView
                     android:id="@+id/btnToggleLanguage"
                     style="@style/Widget.LokeyTv.ActionButton"
-                    android:text="EN / עב"
-                    android:textSize="14sp" />
+                    android:layout_height="44dp"
+                    android:gravity="center"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:text="🌐 עברית / English"
+                    android:textSize="13sp" />
             </LinearLayout>
 
-            <!-- Prominent Disclosure / Privacy Info Card (Google Play compliance) -->
+            <!-- Prominent Disclosure Card -->
             <LinearLayout
                 android:id="@+id/cardDisclosure"
                 android:layout_width="match_parent"
@@ -306,8 +385,17 @@
                 android:background="@drawable/card_background_selector"
                 android:clickable="true"
                 android:focusable="true"
+                android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:padding="@dimen/tv_card_padding">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="16dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_shield"
+                    app:tint="@color/tv_text_secondary" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -318,27 +406,21 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
                         android:text="@string/disclosure_dialog_title"
                         android:textColor="@color/tv_text_primary"
-                        android:textSize="@dimen/tv_text_body"
+                        android:textSize="18sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
+                        android:fontFamily="sans-serif"
                         android:text="@string/accessibility_service_label"
                         android:textColor="@color/tv_text_secondary"
                         android:textSize="14sp" />
                 </LinearLayout>
-
-                <ImageView
-                    android:layout_width="28dp"
-                    android:layout_height="28dp"
-                    android:layout_gravity="center_vertical"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_shield"
-                    app:tint="@color/tv_accent" />
             </LinearLayout>
 
         </LinearLayout>

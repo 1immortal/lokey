@@ -4,8 +4,8 @@
     <size
         android:width="@dimen/tv_pin_dot_size"
         android:height="@dimen/tv_pin_dot_size" />
-    <solid android:color="@color/tv_pin_dot_empty" />
+    <solid android:color="#1E293B" />
     <stroke
         android:width="2dp"
-        android:color="@color/tv_unfocused_stroke" />
+        android:color="#475569" />
 </shape>

@@ -11,32 +11,43 @@
     android:paddingEnd="@dimen/tv_overscan_horizontal"
     android:paddingBottom="@dimen/tv_overscan_vertical">
 
-    <!-- Left Column: Clock, Date, TV Status Info -->
+    <!-- Column 1: Clock, Date, TV Status Info -->
     <LinearLayout
         android:id="@+id/tvInfoContainer"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingEnd="32dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="36dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/keypadCard"
+        app:layout_constraintEnd_toStartOf="@+id/cardContainerRight"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <ImageView
-            android:id="@+id/imgLockStatus"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
-            android:contentDescription="@null"
-            android:src="@drawable/ic_lock"
-            app:tint="@color/tv_focus_stroke" />
+        <!-- Glowing Lock Status Icon Badge -->
+        <FrameLayout
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:background="@drawable/bg_icon_circle">
 
+            <ImageView
+                android:id="@+id/imgLockStatus"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_lock"
+                app:tint="@color/tv_focus_stroke" />
+        </FrameLayout>
+
+        <!-- Digital TV Clock with Tabular Numbers -->
         <TextClock
             android:id="@+id/textClock"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:fontFamily="sans-serif-light"
+            android:layout_marginTop="20dp"
+            android:fontFamily="sans-serif-thin"
+            android:fontFeatureSettings="tnum"
             android:format12Hour="hh:mm a"
             android:format24Hour="HH:mm"
             android:textColor="@color/tv_text_primary"
@@ -46,39 +57,49 @@
             android:id="@+id/tvDate"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="2dp"
+            android:fontFamily="sans-serif-medium"
             android:textColor="@color/tv_text_secondary"
             android:textSize="@dimen/tv_text_date"
-            tools:text="Sunday, November 8, 2026" />
+            tools:text="יום ראשון, 8 בנובמבר 2026" />
 
         <TextView
             android:id="@+id/tvTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="28dp"
             android:fontFamily="sans-serif-medium"
             android:text="@string/lock_screen_title"
             android:textColor="@color/tv_text_primary"
-            android:textSize="@dimen/tv_text_title" />
+            android:textSize="@dimen/tv_text_title"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/tvSubtitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="6dp"
+            android:fontFamily="sans-serif"
             android:text="@string/lock_screen_enter_pin"
             android:textColor="@color/tv_text_secondary"
             android:textSize="@dimen/tv_text_subtitle" />
 
+        <!-- Error Message Pill -->
         <TextView
             android:id="@+id/tvErrorMessage"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_badge_rounded"
+            android:fontFamily="sans-serif-medium"
+            android:paddingStart="16dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="6dp"
             android:textColor="@color/tv_error"
-            android:textSize="@dimen/tv_text_body"
+            android:textSize="15sp"
             android:visibility="invisible"
-            tools:text="Incorrect PIN. 4 attempts remaining."
+            tools:text="קוד שגוי. נותרו עוד 4 ניסיונות."
             tools:visibility="visible" />
 
         <!-- Bottom Action Links (Forgot PIN / Settings) -->
@@ -86,269 +107,263 @@
             android:id="@+id/layoutLockActions"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
+            android:layout_marginTop="32dp"
             android:orientation="horizontal">
 
             <Button
                 android:id="@+id/btnForgotPin"
                 style="@style/Widget.LokeyTv.ActionButton"
                 android:text="@string/action_forgot_pin"
-                android:textSize="14sp" />
+                android:textSize="15sp" />
 
             <Button
                 android:id="@+id/btnSettings"
                 style="@style/Widget.LokeyTv.ActionButton"
-                android:layout_marginStart="16dp"
+                android:layout_marginStart="14dp"
                 android:text="@string/action_settings"
-                android:textSize="14sp" />
+                android:textSize="15sp" />
         </LinearLayout>
     </LinearLayout>
 
-    <!-- Right Column: PIN Dots & Fixed LTR Keypad -->
-    <androidx.cardview.widget.CardView
-        android:id="@+id/keypadCard"
+    <!-- Column 2 Container (Hosts Keypad Card or Dashboard Card) -->
+    <FrameLayout
+        android:id="@+id/cardContainerRight"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        app:cardBackgroundColor="@color/tv_surface"
-        app:cardCornerRadius="@dimen/tv_card_corner_radius"
-        app:cardElevation="6dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <LinearLayout
+        <!-- Sculptural Keypad Card (Always Left-To-Right 0-9) -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/keypadCard"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:gravity="center_horizontal"
-            android:orientation="vertical"
-            android:padding="@dimen/tv_card_padding">
+            android:layout_gravity="center"
+            android:layoutDirection="ltr"
+            app:cardBackgroundColor="@color/tv_surface"
+            app:cardCornerRadius="@dimen/tv_card_corner_radius"
+            app:cardElevation="12dp">
 
-            <!-- PIN Dots Row (Always Left-To-Right) -->
             <LinearLayout
-                android:id="@+id/pinDotsContainer"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="24dp"
-                android:gravity="center"
-                android:layoutDirection="ltr"
-                android:orientation="horizontal">
+                android:orientation="vertical"
+                android:padding="@dimen/tv_card_padding">
 
-                <ImageView
-                    android:id="@+id/dot1"
-                    android:layout_width="@dimen/tv_pin_dot_size"
-                    android:layout_height="@dimen/tv_pin_dot_size"
-                    android:layout_marginEnd="@dimen/tv_pin_dot_margin"
-                    android:contentDescription="@null"
-                    android:src="@drawable/pin_dot_empty" />
+                <!-- Frosted PIN Dots Display Pill -->
+                <LinearLayout
+                    android:id="@+id/layoutPinDots"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginBottom="16dp"
+                    android:background="@drawable/bg_pin_dots_container"
+                    android:gravity="center"
+                    android:orientation="horizontal">
 
-                <ImageView
-                    android:id="@+id/dot2"
-                    android:layout_width="@dimen/tv_pin_dot_size"
-                    android:layout_height="@dimen/tv_pin_dot_size"
-                    android:layout_marginEnd="@dimen/tv_pin_dot_margin"
-                    android:contentDescription="@null"
-                    android:src="@drawable/pin_dot_empty" />
+                    <ImageView
+                        android:id="@+id/dot1"
+                        android:layout_width="@dimen/tv_pin_dot_size"
+                        android:layout_height="@dimen/tv_pin_dot_size"
+                        android:layout_marginEnd="@dimen/tv_pin_dot_margin"
+                        android:contentDescription="@null"
+                        android:src="@drawable/pin_dot_empty" />
 
-                <ImageView
-                    android:id="@+id/dot3"
-                    android:layout_width="@dimen/tv_pin_dot_size"
-                    android:layout_height="@dimen/tv_pin_dot_size"
-                    android:layout_marginEnd="@dimen/tv_pin_dot_margin"
-                    android:contentDescription="@null"
-                    android:src="@drawable/pin_dot_empty" />
+                    <ImageView
+                        android:id="@+id/dot2"
+                        android:layout_width="@dimen/tv_pin_dot_size"
+                        android:layout_height="@dimen/tv_pin_dot_size"
+                        android:layout_marginEnd="@dimen/tv_pin_dot_margin"
+                        android:contentDescription="@null"
+                        android:src="@drawable/pin_dot_empty" />
 
-                <ImageView
-                    android:id="@+id/dot4"
-                    android:layout_width="@dimen/tv_pin_dot_size"
-                    android:layout_height="@dimen/tv_pin_dot_size"
-                    android:contentDescription="@null"
-                    android:src="@drawable/pin_dot_empty" />
-            </LinearLayout>
+                    <ImageView
+                        android:id="@+id/dot3"
+                        android:layout_width="@dimen/tv_pin_dot_size"
+                        android:layout_height="@dimen/tv_pin_dot_size"
+                        android:layout_marginEnd="@dimen/tv_pin_dot_margin"
+                        android:contentDescription="@null"
+                        android:src="@drawable/pin_dot_empty" />
 
-            <!--
-                 NUMERIC KEYPAD (Strictly Left-to-Right layoutDirection="ltr"):
-                 Mandatory: Numbers 1-9, 0 MUST remain LTR even in Hebrew RTL locale!
-            -->
-            <TableLayout
-                android:id="@+id/keypadTable"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layoutDirection="ltr">
+                    <ImageView
+                        android:id="@+id/dot4"
+                        android:layout_width="@dimen/tv_pin_dot_size"
+                        android:layout_height="@dimen/tv_pin_dot_size"
+                        android:contentDescription="@null"
+                        android:src="@drawable/pin_dot_empty" />
+                </LinearLayout>
 
                 <!-- Row 1: 1, 2, 3 -->
-                <TableRow
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:layout_marginBottom="@dimen/tv_keypad_gap"
-                    android:layoutDirection="ltr">
+                    android:orientation="horizontal">
 
                     <Button
                         android:id="@+id/btn1"
                         style="@style/Widget.LokeyTv.KeypadButton"
-                        android:contentDescription="@string/cd_digit_1"
                         android:text="1" />
 
                     <Button
                         android:id="@+id/btn2"
                         style="@style/Widget.LokeyTv.KeypadButton"
                         android:layout_marginStart="@dimen/tv_keypad_gap"
-                        android:layout_marginEnd="@dimen/tv_keypad_gap"
-                        android:contentDescription="@string/cd_digit_2"
                         android:text="2" />
 
                     <Button
                         android:id="@+id/btn3"
                         style="@style/Widget.LokeyTv.KeypadButton"
-                        android:contentDescription="@string/cd_digit_3"
+                        android:layout_marginStart="@dimen/tv_keypad_gap"
                         android:text="3" />
-                </TableRow>
+                </LinearLayout>
 
                 <!-- Row 2: 4, 5, 6 -->
-                <TableRow
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:layout_marginBottom="@dimen/tv_keypad_gap"
-                    android:layoutDirection="ltr">
+                    android:orientation="horizontal">
 
                     <Button
                         android:id="@+id/btn4"
                         style="@style/Widget.LokeyTv.KeypadButton"
-                        android:contentDescription="@string/cd_digit_4"
                         android:text="4" />
 
                     <Button
                         android:id="@+id/btn5"
                         style="@style/Widget.LokeyTv.KeypadButton"
                         android:layout_marginStart="@dimen/tv_keypad_gap"
-                        android:layout_marginEnd="@dimen/tv_keypad_gap"
-                        android:contentDescription="@string/cd_digit_5"
                         android:text="5" />
 
                     <Button
                         android:id="@+id/btn6"
                         style="@style/Widget.LokeyTv.KeypadButton"
-                        android:contentDescription="@string/cd_digit_6"
+                        android:layout_marginStart="@dimen/tv_keypad_gap"
                         android:text="6" />
-                </TableRow>
+                </LinearLayout>
 
                 <!-- Row 3: 7, 8, 9 -->
-                <TableRow
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:layout_marginBottom="@dimen/tv_keypad_gap"
-                    android:layoutDirection="ltr">
+                    android:orientation="horizontal">
 
                     <Button
                         android:id="@+id/btn7"
                         style="@style/Widget.LokeyTv.KeypadButton"
-                        android:contentDescription="@string/cd_digit_7"
                         android:text="7" />
 
                     <Button
                         android:id="@+id/btn8"
                         style="@style/Widget.LokeyTv.KeypadButton"
                         android:layout_marginStart="@dimen/tv_keypad_gap"
-                        android:layout_marginEnd="@dimen/tv_keypad_gap"
-                        android:contentDescription="@string/cd_digit_8"
                         android:text="8" />
 
                     <Button
                         android:id="@+id/btn9"
                         style="@style/Widget.LokeyTv.KeypadButton"
-                        android:contentDescription="@string/cd_digit_9"
+                        android:layout_marginStart="@dimen/tv_keypad_gap"
                         android:text="9" />
-                </TableRow>
+                </LinearLayout>
 
                 <!-- Row 4: Clear, 0, Delete -->
-                <TableRow android:layoutDirection="ltr">
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
 
                     <Button
                         android:id="@+id/btnClear"
                         style="@style/Widget.LokeyTv.KeypadButton"
-                        android:contentDescription="@string/cd_clear_pin"
-                        android:text="@string/keypad_clear"
-                        android:textSize="14sp" />
+                        android:text="C"
+                        android:textSize="22sp" />
 
                     <Button
                         android:id="@+id/btn0"
                         style="@style/Widget.LokeyTv.KeypadButton"
                         android:layout_marginStart="@dimen/tv_keypad_gap"
-                        android:layout_marginEnd="@dimen/tv_keypad_gap"
-                        android:contentDescription="@string/cd_digit_0"
                         android:text="0" />
 
                     <Button
                         android:id="@+id/btnDelete"
                         style="@style/Widget.LokeyTv.KeypadButton"
-                        android:contentDescription="@string/cd_delete_digit"
-                        android:text="@string/keypad_delete"
-                        android:textSize="14sp" />
-                </TableRow>
+                        android:layout_marginStart="@dimen/tv_keypad_gap"
+                        android:text="⌫"
+                        android:textSize="24sp" />
+                </LinearLayout>
 
-            </TableLayout>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
 
-        </LinearLayout>
-
-    </androidx.cardview.widget.CardView>
-
-    <!-- Unlocked Dashboard Card (Shown when TV is unlocked) -->
-    <androidx.cardview.widget.CardView
-        android:id="@+id/dashboardCard"
-        android:layout_width="480dp"
-        android:layout_height="wrap_content"
-        android:visibility="gone"
-        app:cardBackgroundColor="@color/tv_surface"
-        app:cardCornerRadius="@dimen/tv_card_corner_radius"
-        app:cardElevation="6dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <LinearLayout
-            android:layout_width="match_parent"
+        <!-- Unlocked Dashboard Card -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/dashboardCard"
+            android:layout_width="380dp"
             android:layout_height="wrap_content"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:padding="32dp">
+            android:layout_gravity="center"
+            android:visibility="gone"
+            app:cardBackgroundColor="@color/tv_surface"
+            app:cardCornerRadius="@dimen/tv_card_corner_radius"
+            app:cardElevation="12dp">
 
-            <TextView
-                android:id="@+id/tvDashboardStatus"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/dashboard_status_unlocked"
-                android:textColor="@color/tv_success"
-                android:textSize="22sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvDashboardDesc"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
                 android:gravity="center"
-                android:text="@string/dashboard_desc_unlocked"
-                android:textColor="@color/tv_text_secondary"
-                android:textSize="15sp" />
+                android:orientation="vertical"
+                android:padding="32dp">
 
-            <!-- Lock TV Now Button (Primary, focused) -->
-            <Button
-                android:id="@+id/btnLockNow"
-                style="@style/Widget.LokeyTv.PrimaryActionButton"
-                android:layout_width="match_parent"
-                android:layout_marginTop="28dp"
-                android:text="@string/action_lock_now" />
+                <ImageView
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_shield"
+                    app:tint="@color/tv_success" />
 
-            <!-- Open TV Home Button -->
-            <Button
-                android:id="@+id/btnExitHome"
-                style="@style/Widget.LokeyTv.ActionButton"
-                android:layout_width="match_parent"
-                android:layout_marginTop="16dp"
-                android:text="@string/action_exit_home" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/dashboard_title"
+                    android:textColor="@color/tv_text_primary"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
 
-            <!-- Settings Button -->
-            <Button
-                android:id="@+id/btnDashboardSettings"
-                style="@style/Widget.LokeyTv.ActionButton"
-                android:layout_width="match_parent"
-                android:layout_marginTop="16dp"
-                android:text="@string/action_settings" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:text="@string/dashboard_desc_unlocked"
+                    android:textColor="@color/tv_text_secondary"
+                    android:textSize="15sp" />
 
-        </LinearLayout>
-    </androidx.cardview.widget.CardView>
+                <Button
+                    android:id="@+id/btnLockNow"
+                    style="@style/Widget.LokeyTv.PrimaryActionButton"
+                    android:layout_width="match_parent"
+                    android:layout_marginTop="28dp"
+                    android:text="@string/dashboard_btn_lock_now" />
+
+                <Button
+                    android:id="@+id/btnExitHome"
+                    style="@style/Widget.LokeyTv.ActionButton"
+                    android:layout_width="match_parent"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/dashboard_btn_exit" />
+
+                <Button
+                    android:id="@+id/btnDashboardSettings"
+                    style="@style/Widget.LokeyTv.ActionButton"
+                    android:layout_width="match_parent"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/action_settings" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+    </FrameLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

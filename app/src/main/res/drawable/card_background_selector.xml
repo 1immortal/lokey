@@ -9,6 +9,15 @@
                 android:color="@color/tv_focus_stroke" />
         </shape>
     </item>
+    <item android:state_selected="true">
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/tv_card_corner_radius" />
+            <solid android:color="@color/tv_surface_elevated" />
+            <stroke
+                android:width="2dp"
+                android:color="@color/tv_accent_cyan" />
+        </shape>
+    </item>
     <item>
         <shape android:shape="rectangle">
             <corners android:radius="@dimen/tv_card_corner_radius" />

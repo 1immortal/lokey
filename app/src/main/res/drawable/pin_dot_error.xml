@@ -7,5 +7,5 @@
     <solid android:color="@color/tv_pin_dot_error" />
     <stroke
         android:width="2dp"
-        android:color="@color/tv_error" />
+        android:color="#FDA4AF" />
 </shape>

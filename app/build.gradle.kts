@@ -11,8 +11,8 @@ android {
         applicationId = "com.lokey.tv"
         minSdk = 26 // Android 8.0 (covers vast majority of Android TV devices)
         targetSdk = 34
-        versionCode = 8
-        versionName = "1.0.7"
+        versionCode = 9
+        versionName = "1.0.8"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
