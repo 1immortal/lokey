@@ -76,6 +76,32 @@
     <string name="recovery_incorrect">תשובה שגויה. נסה שוב.</string>
     <string name="recovery_success">התשובה אומתה בהצלחה. בחר כעת קוד סודי חדש.</string>
 
+    <!-- לוח זמנים שבועי ותזמון -->
+    <string name="schedule_title">לוח זמנים שבועי לנעילה</string>
+    <string name="schedule_subtitle">הגדר שעות נעילה ופתיחה אוטומטיות נפרדות לכל יום בשבוע</string>
+    <string name="schedule_master_enable">הפעל לוח זמנים שבועי</string>
+    <string name="schedule_master_desc">נעילה ושחרור אוטומטיים של הטלוויזיה לפי תוכנית שבועית</string>
+    <string name="schedule_day_sunday">יום ראשון</string>
+    <string name="schedule_day_monday">יום שני</string>
+    <string name="schedule_day_tuesday">יום שלישי</string>
+    <string name="schedule_day_wednesday">יום רביעי</string>
+    <string name="schedule_day_thursday">יום חמישי</string>
+    <string name="schedule_day_friday">יום שישי</string>
+    <string name="schedule_day_saturday">יום שבת</string>
+    <string name="schedule_day_enable">הפעל נעילה ביום זה</string>
+    <string name="schedule_lock_time_label">שעת נעילה (הטלוויזיה תינעל):</string>
+    <string name="schedule_unlock_time_label">שעת שחרור (הטלוויזיה תיפתח):</string>
+    <string name="schedule_plus_hour">+ שעה</string>
+    <string name="schedule_minus_hour">- שעה</string>
+    <string name="schedule_plus_min">+ 15 דק\'</string>
+    <string name="schedule_minus_min">- 15 דק\'</string>
+    <string name="schedule_copy_all">📋 העתק הגדרה לכל הימים</string>
+    <string name="schedule_copied_success">ההגדרות הועתקו לכל 7 ימות השבוע!</string>
+    <string name="schedule_saved_success">לוח הזמנים נשמר והופעל בהצלחה!</string>
+    <string name="schedule_disabled_status">כבוי</string>
+    <string name="settings_schedule_card_title">תזמון נעילה ולוח שבועי</string>
+    <string name="settings_schedule_card_desc">קביעת שעות נעילה ושחרור אוטומטיות נפרדות לכל יום בשבוע</string>
+
     <!-- תיאורים עבור קורא מסך / נגישות (TalkBack) -->
     <string name="cd_digit_1">ספרה 1</string>
     <string name="cd_digit_2">ספרה 2</string>

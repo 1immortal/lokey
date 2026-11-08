@@ -47,6 +47,12 @@ class SettingsActivity : AppCompatActivity() {
             else -> getString(R.string.lang_system)
         }
         binding.tvCurrentLanguage.text = currentLangLabel
+
+        if (prefs.isWeeklyScheduleEnabled) {
+            binding.tvScheduleSummary.text = getString(R.string.schedule_master_enable) + " (פעיל)"
+        } else {
+            binding.tvScheduleSummary.text = getString(R.string.settings_schedule_card_desc)
+        }
     }
 
     private fun setupListeners() {
@@ -69,6 +75,10 @@ class SettingsActivity : AppCompatActivity() {
             val newState = !binding.switchLockOnWake.isChecked
             binding.switchLockOnWake.isChecked = newState
             prefs.isWakeLockEnabled = newState
+        }
+
+        binding.cardWeeklySchedule.setOnClickListener {
+            startActivity(Intent(this, ScheduleSettingsActivity::class.java))
         }
 
         binding.cardLanguage.setOnClickListener {

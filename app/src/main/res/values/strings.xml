@@ -76,6 +76,32 @@
     <string name="recovery_incorrect">Incorrect answer. Please try again.</string>
     <string name="recovery_success">Answer verified. Please choose a new PIN.</string>
 
+    <!-- Weekly Schedule Strings -->
+    <string name="schedule_title">Weekly Auto-Lock Schedule</string>
+    <string name="schedule_subtitle">Configure automated lock and unlock hours for each day of the week</string>
+    <string name="schedule_master_enable">Enable Weekly Schedule</string>
+    <string name="schedule_master_desc">Automatically lock and unlock the TV according to your weekly plan</string>
+    <string name="schedule_day_sunday">Sunday</string>
+    <string name="schedule_day_monday">Monday</string>
+    <string name="schedule_day_tuesday">Tuesday</string>
+    <string name="schedule_day_wednesday">Wednesday</string>
+    <string name="schedule_day_thursday">Thursday</string>
+    <string name="schedule_day_friday">Friday</string>
+    <string name="schedule_day_saturday">Saturday</string>
+    <string name="schedule_day_enable">Enable lock on this day</string>
+    <string name="schedule_lock_time_label">Lock Time (TV will lock):</string>
+    <string name="schedule_unlock_time_label">Unlock Time (TV will unlock):</string>
+    <string name="schedule_plus_hour">+ 1 Hour</string>
+    <string name="schedule_minus_hour">- 1 Hour</string>
+    <string name="schedule_plus_min">+ 15 Min</string>
+    <string name="schedule_minus_min">- 15 Min</string>
+    <string name="schedule_copy_all">Copy to All Days</string>
+    <string name="schedule_copied_success">Configuration copied to all 7 days!</string>
+    <string name="schedule_saved_success">Schedule saved and activated!</string>
+    <string name="schedule_disabled_status">Off</string>
+    <string name="settings_schedule_card_title">Weekly Lock Schedule</string>
+    <string name="settings_schedule_card_desc">Set automated lock and unlock hours for each day of the week</string>
+
     <!-- Content Descriptions for Accessibility / TalkBack -->
     <string name="cd_digit_1">Number 1</string>
     <string name="cd_digit_2">Number 2</string>

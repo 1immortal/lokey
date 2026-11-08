@@ -72,6 +72,13 @@
             android:screenOrientation="landscape"
             android:windowSoftInputMode="stateAlwaysHidden" />
 
+        <!-- Weekly Schedule Activity -->
+        <activity
+            android:name=".ui.settings.ScheduleSettingsActivity"
+            android:exported="false"
+            android:screenOrientation="landscape"
+            android:windowSoftInputMode="stateAlwaysHidden" />
+
         <!-- TV Lock Monitor Foreground Service -->
         <service
             android:name=".service.TvLockMonitorService"
@@ -99,6 +106,15 @@
         </receiver>
 
         <!-- Boot & Screen State Receivers -->
+        <receiver
+            android:name=".receiver.ScheduleAlarmReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.lokey.tv.action.SCHEDULE_ALARM" />
+            </intent-filter>
+        </receiver>
+
         <receiver
             android:name=".receiver.BootReceiver"
             android:enabled="true"

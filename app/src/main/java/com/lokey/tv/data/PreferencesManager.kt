@@ -23,6 +23,8 @@ class PreferencesManager(context: Context) {
         private const val KEY_LOCKOUT_UNTIL = "lockout_until_timestamp"
         private const val KEY_LOCKED_PACKAGES = "locked_packages"
         private const val KEY_IS_LOCKED = "is_device_locked"
+        private const val KEY_SCHEDULE_ENABLED = "weekly_schedule_enabled"
+        private const val KEY_WEEKLY_SCHEDULE_JSON = "weekly_schedule_json"
 
         const val MAX_FAILED_ATTEMPTS = 5
         const val COOLDOWN_SECONDS = 30
@@ -102,6 +104,20 @@ class PreferencesManager(context: Context) {
     var selectedLanguage: String
         get() = prefs.getString(KEY_LANGUAGE, "system") ?: "system"
         set(value) = prefs.edit().putString(KEY_LANGUAGE, value).apply()
+
+    var isWeeklyScheduleEnabled: Boolean
+        get() = prefs.getBoolean(KEY_SCHEDULE_ENABLED, false)
+        set(value) = prefs.edit().putBoolean(KEY_SCHEDULE_ENABLED, value).apply()
+
+    fun getWeeklySchedule(): List<com.lokey.tv.data.model.DaySchedule> {
+        val json = prefs.getString(KEY_WEEKLY_SCHEDULE_JSON, "") ?: ""
+        return com.lokey.tv.data.model.DaySchedule.fromJsonArray(json)
+    }
+
+    fun saveWeeklySchedule(list: List<com.lokey.tv.data.model.DaySchedule>) {
+        val json = com.lokey.tv.data.model.DaySchedule.toJsonArray(list)
+        prefs.edit().putString(KEY_WEEKLY_SCHEDULE_JSON, json).apply()
+    }
 
     var lockedPackages: Set<String>
         get() = prefs.getStringSet(KEY_LOCKED_PACKAGES, emptySet()) ?: emptySet()

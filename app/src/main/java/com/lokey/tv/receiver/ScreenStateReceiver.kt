@@ -13,7 +13,19 @@ class ScreenStateReceiver : BroadcastReceiver() {
         val action = intent?.action ?: return
         val prefs = PreferencesManager(context)
 
-        if (!prefs.isPinConfigured() || !prefs.isWakeLockEnabled) {
+        if (!prefs.isPinConfigured()) {
+            return
+        }
+
+        // Check weekly schedule first
+        if (prefs.isWeeklyScheduleEnabled) {
+            com.lokey.tv.util.ScheduleManager.checkAndApplySchedule(context)
+            if (com.lokey.tv.util.ScheduleManager.isCurrentTimeInScheduledLock(context)) {
+                return
+            }
+        }
+
+        if (!prefs.isWakeLockEnabled) {
             return
         }
 

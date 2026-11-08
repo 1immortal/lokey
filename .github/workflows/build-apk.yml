@@ -50,13 +50,14 @@ jobs:
         uses: softprops/action-gh-release@v2
         if: github.ref == 'refs/heads/main'
         with:
-          tag_name: v1.0.3
-          name: "Lokey TV v1.0.3 - Android TV Screen Lock"
+          tag_name: v1.0.4
+          name: "Lokey TV v1.0.4 - Android TV Screen Lock"
           body: |
-            ### Lokey TV v1.0.3 - Android TV Screen Lock & Parental Control APK
+            ### Lokey TV v1.0.4 - Android TV Screen Lock & Parental Control APK
             
-            - **Lifecycle & Relaunch Loop Fix**: Prevent recursive activity relaunch when navigating to setup or settings.
-            - **Android 14 FGS Compliance**: Service properly typed with `specialUse`.
+            - **Weekly Auto-Lock Schedule**: Individual per-day lock and unlock schedule (Sunday to Saturday).
+            - **Automated AlarmManager Integration**: Precise lock and unlock triggers with Doze / standby support.
+            - **Intuitive TV Schedule UI**: 10-foot D-Pad interface for day selection, hour/minute adjustment, and "Copy to all days".
             - **Hardened TV Lockdown**: Traps Back button completely via `OnBackPressedDispatcher` and `onKeyDown`.
             - **Screen Pinning / Kiosk Support**: Automatically invokes `startLockTask()` to block system navigation.
             - **Tv Control Center**: Prominent "Lock TV Now" (נעל טלוויזיה עכשיו) button and return to TV Home.
