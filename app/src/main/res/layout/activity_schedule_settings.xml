@@ -453,6 +453,20 @@
                             android:layout_marginStart="8dp"
                             android:text="@string/schedule_minus_min"
                             android:textSize="13sp" />
+
+                        <Button
+                            android:id="@+id/btnLockMinPlusOne"
+                            style="@style/Widget.LokeyTv.ActionButton"
+                            android:layout_marginStart="8dp"
+                            android:text="@string/schedule_plus_1min"
+                            android:textSize="13sp" />
+
+                        <Button
+                            android:id="@+id/btnLockMinMinusOne"
+                            style="@style/Widget.LokeyTv.ActionButton"
+                            android:layout_marginStart="8dp"
+                            android:text="@string/schedule_minus_1min"
+                            android:textSize="13sp" />
                     </LinearLayout>
 
                     <!-- Unlock Time Editor Section -->
@@ -510,6 +524,20 @@
                             style="@style/Widget.LokeyTv.ActionButton"
                             android:layout_marginStart="8dp"
                             android:text="@string/schedule_minus_min"
+                            android:textSize="13sp" />
+
+                        <Button
+                            android:id="@+id/btnUnlockMinPlusOne"
+                            style="@style/Widget.LokeyTv.ActionButton"
+                            android:layout_marginStart="8dp"
+                            android:text="@string/schedule_plus_1min"
+                            android:textSize="13sp" />
+
+                        <Button
+                            android:id="@+id/btnUnlockMinMinusOne"
+                            style="@style/Widget.LokeyTv.ActionButton"
+                            android:layout_marginStart="8dp"
+                            android:text="@string/schedule_minus_1min"
                             android:textSize="13sp" />
                     </LinearLayout>
 

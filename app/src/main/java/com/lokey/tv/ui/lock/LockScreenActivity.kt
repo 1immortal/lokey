@@ -36,6 +36,19 @@ class LockScreenActivity : AppCompatActivity() {
     private val pinLength = 4
     private var cooldownTimer: CountDownTimer? = null
 
+    private val scheduleUnlockReceiver = object : android.content.BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            if (intent?.action == com.lokey.tv.util.ScheduleManager.ACTION_SCHEDULE_UNLOCK) {
+                Log.i(TAG, "Dismissing lock screen due to schedule unlock")
+                runOnUiThread {
+                    if (!isFinishing) {
+                        handleExitToTv()
+                    }
+                }
+            }
+        }
+    }
+
     companion object {
         private const val TAG = "LokeyLockScreen"
         const val EXTRA_FORCE_LOCK = "extra_force_lock"
@@ -93,6 +106,13 @@ class LockScreenActivity : AppCompatActivity() {
         setupActionButtons()
         setupDashboardButtons()
         updateUiState()
+
+        val unlockFilter = android.content.IntentFilter(com.lokey.tv.util.ScheduleManager.ACTION_SCHEDULE_UNLOCK)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(scheduleUnlockReceiver, unlockFilter, Context.RECEIVER_NOT_EXPORTED)
+        } else {
+            registerReceiver(scheduleUnlockReceiver, unlockFilter)
+        }
     }
 
     override fun onNewIntent(intent: Intent?) {
@@ -142,6 +162,11 @@ class LockScreenActivity : AppCompatActivity() {
     override fun onDestroy() {
         super.onDestroy()
         cooldownTimer?.cancel()
+        try {
+            unregisterReceiver(scheduleUnlockReceiver)
+        } catch (e: Throwable) {
+            // Ignore
+        }
     }
 
     /**
@@ -323,6 +348,7 @@ class LockScreenActivity : AppCompatActivity() {
 
     private fun setupDashboardButtons() {
         binding.btnLockNow.setOnClickListener {
+            com.lokey.tv.util.ScheduleManager.clearManualUnlock(this)
             LockStateRepository.lock(this)
             applyLockTaskMode(true)
             clearPin()
@@ -381,6 +407,7 @@ class LockScreenActivity : AppCompatActivity() {
         if (prefs.verifyPin(entered)) {
             // PIN Correct! Unlock TV and stop screen pinning
             LockStateRepository.unlock(this)
+            com.lokey.tv.util.ScheduleManager.recordManualUnlock(this)
             applyLockTaskMode(false)
             clearPin()
             updateUiState()

@@ -13,9 +13,22 @@ import android.os.IBinder
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import com.lokey.tv.R
+import com.lokey.tv.data.PreferencesManager
 import com.lokey.tv.ui.lock.LockScreenActivity
+import com.lokey.tv.util.ScheduleManager
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 
 class TvLockMonitorService : Service() {
+
+    private val serviceJob = SupervisorJob()
+    private val serviceScope = CoroutineScope(Dispatchers.Main + serviceJob)
+    private var monitorJob: Job? = null
 
     companion object {
         private const val TAG = "TvLockMonitorService"
@@ -63,10 +76,39 @@ class TvLockMonitorService : Service() {
         } catch (e: Throwable) {
             Log.e(TAG, "Error starting foreground service", e)
         }
+
+        startActiveScheduleMonitor()
+    }
+
+    private fun startActiveScheduleMonitor() {
+        monitorJob?.cancel()
+        monitorJob = serviceScope.launch {
+            Log.i(TAG, "Active TV schedule monitor loop started")
+            while (isActive) {
+                try {
+                    val prefs = PreferencesManager(applicationContext)
+                    if (prefs.isWeeklyScheduleEnabled && prefs.isPinConfigured()) {
+                        ScheduleManager.checkAndApplySchedule(applicationContext)
+                    }
+                } catch (e: Throwable) {
+                    Log.w(TAG, "Monitor loop check error: ${e.message}")
+                }
+                delay(10_000) // check every 10 seconds
+            }
+        }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (monitorJob?.isActive != true) {
+            startActiveScheduleMonitor()
+        }
         return START_STICKY
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        serviceJob.cancel()
+        Log.i(TAG, "TvLockMonitorService destroyed")
     }
 
     override fun onBind(intent: Intent?): IBinder? = null

@@ -97,6 +97,8 @@
     <string name="schedule_minus_hour">- שעה</string>
     <string name="schedule_plus_min">+ 15 דק\'</string>
     <string name="schedule_minus_min">- 15 דק\'</string>
+    <string name="schedule_plus_1min">+ 1 דק\'</string>
+    <string name="schedule_minus_1min">- 1 דק\'</string>
     <string name="schedule_copy_all">📋 העתק הגדרה לכל הימים</string>
     <string name="schedule_copied_success">ההגדרות הועתקו לכל 7 ימות השבוע!</string>
     <string name="schedule_saved_success">לוח הזמנים נשמר והופעל בהצלחה!</string>

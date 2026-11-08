@@ -115,12 +115,16 @@ class ScheduleSettingsActivity : AppCompatActivity() {
         binding.btnLockHourMinus.setOnClickListener { adjustLockHour(-1) }
         binding.btnLockMinPlus.setOnClickListener { adjustLockMinute(15) }
         binding.btnLockMinMinus.setOnClickListener { adjustLockMinute(-15) }
+        binding.btnLockMinPlusOne.setOnClickListener { adjustLockMinute(1) }
+        binding.btnLockMinMinusOne.setOnClickListener { adjustLockMinute(-1) }
 
         // Unlock time buttons
         binding.btnUnlockHourPlus.setOnClickListener { adjustUnlockHour(1) }
         binding.btnUnlockHourMinus.setOnClickListener { adjustUnlockHour(-1) }
         binding.btnUnlockMinPlus.setOnClickListener { adjustUnlockMinute(15) }
         binding.btnUnlockMinMinus.setOnClickListener { adjustUnlockMinute(-15) }
+        binding.btnUnlockMinPlusOne.setOnClickListener { adjustUnlockMinute(1) }
+        binding.btnUnlockMinMinusOne.setOnClickListener { adjustUnlockMinute(-1) }
 
         // Copy to all days
         binding.btnCopyAllDays.setOnClickListener {
@@ -218,12 +222,15 @@ class ScheduleSettingsActivity : AppCompatActivity() {
         val isMasterEnabled = binding.switchMasterSchedule.isChecked
         prefs.isWeeklyScheduleEnabled = isMasterEnabled
         prefs.saveWeeklySchedule(weeklySchedule)
+        ScheduleManager.clearManualUnlock(this)
 
         if (isMasterEnabled) {
+            com.lokey.tv.service.TvLockMonitorService.start(this)
             ScheduleManager.scheduleNextAlarm(this)
             ScheduleManager.checkAndApplySchedule(this)
         } else {
             ScheduleManager.cancelAlarms(this)
+            com.lokey.tv.data.LockStateRepository.unlock(this)
         }
 
         Toast.makeText(this, R.string.schedule_saved_success, Toast.LENGTH_SHORT).show()

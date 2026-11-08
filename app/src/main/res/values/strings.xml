@@ -97,6 +97,8 @@
     <string name="schedule_minus_hour">- 1 Hour</string>
     <string name="schedule_plus_min">+ 15 Min</string>
     <string name="schedule_minus_min">- 15 Min</string>
+    <string name="schedule_plus_1min">+ 1 Min</string>
+    <string name="schedule_minus_1min">- 1 Min</string>
     <string name="schedule_copy_all">Copy to All Days</string>
     <string name="schedule_copied_success">Configuration copied to all 7 days!</string>
     <string name="schedule_saved_success">Schedule saved and activated!</string>

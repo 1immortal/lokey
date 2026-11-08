@@ -25,6 +25,7 @@ class PreferencesManager(context: Context) {
         private const val KEY_IS_LOCKED = "is_device_locked"
         private const val KEY_SCHEDULE_ENABLED = "weekly_schedule_enabled"
         private const val KEY_WEEKLY_SCHEDULE_JSON = "weekly_schedule_json"
+        private const val KEY_LAST_MANUAL_UNLOCK_KEY = "last_manual_unlock_key"
 
         const val MAX_FAILED_ATTEMPTS = 5
         const val COOLDOWN_SECONDS = 30
@@ -117,6 +118,14 @@ class PreferencesManager(context: Context) {
     fun saveWeeklySchedule(list: List<com.lokey.tv.data.model.DaySchedule>) {
         val json = com.lokey.tv.data.model.DaySchedule.toJsonArray(list)
         prefs.edit().putString(KEY_WEEKLY_SCHEDULE_JSON, json).apply()
+    }
+
+    var lastManualUnlockWindowKey: String?
+        get() = prefs.getString(KEY_LAST_MANUAL_UNLOCK_KEY, null)
+        set(value) = prefs.edit().putString(KEY_LAST_MANUAL_UNLOCK_KEY, value).apply()
+
+    fun clearManualUnlock() {
+        prefs.edit().remove(KEY_LAST_MANUAL_UNLOCK_KEY).apply()
     }
 
     var lockedPackages: Set<String>

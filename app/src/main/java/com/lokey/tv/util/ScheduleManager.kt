@@ -1,42 +1,34 @@
 package com.lokey.tv.util
 
 import android.app.AlarmManager
+import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.util.Log
+import androidx.core.app.NotificationCompat
+import com.lokey.tv.R
 import com.lokey.tv.data.LockStateRepository
 import com.lokey.tv.data.PreferencesManager
 import com.lokey.tv.data.model.DaySchedule
 import com.lokey.tv.receiver.ScheduleAlarmReceiver
 import com.lokey.tv.ui.lock.LockScreenActivity
 import java.util.Calendar
+import java.util.Date
 
 object ScheduleManager {
 
     private const val TAG = "LokeyScheduleManager"
     const val ACTION_SCHEDULE_ALARM = "com.lokey.tv.action.SCHEDULE_ALARM"
+    const val ACTION_SCHEDULE_UNLOCK = "com.lokey.tv.action.SCHEDULE_UNLOCK"
 
     /**
-     * Checks whether the current time falls inside any active day's lock window.
+     * Determines whether a specific timestamp is within any enabled day's lock window.
+     * Returns a unique key representing the window (e.g. "1-21:0") or null if outside all windows.
      */
-    fun isCurrentTimeInScheduledLock(context: Context): Boolean {
-        val prefs = PreferencesManager(context)
-        if (!prefs.isWeeklyScheduleEnabled || !prefs.isPinConfigured()) {
-            return false
-        }
-
-        val schedules = prefs.getWeeklySchedule()
-        val now = Calendar.getInstance()
-        return isTimeInScheduledLock(now, schedules)
-    }
-
-    /**
-     * Core pure logic to check if a specific Calendar timestamp is within the active lock intervals.
-     */
-    fun isTimeInScheduledLock(now: Calendar, schedules: List<DaySchedule>): Boolean {
-        val currentDayOfWeek = now.get(Calendar.DAY_OF_WEEK) // Calendar.SUNDAY (1) .. SATURDAY (7)
+    fun getActiveLockWindowKey(now: Calendar, schedules: List<DaySchedule>): String? {
+        val currentDayOfWeek = now.get(Calendar.DAY_OF_WEEK) // 1 (Sun) .. 7 (Sat)
         val currentMinutesOfDay = now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE)
 
         // 1. Check today's schedule
@@ -46,18 +38,18 @@ object ScheduleManager {
             val unlockMinutes = todaySchedule.unlockHour * 60 + todaySchedule.unlockMinute
 
             if (lockMinutes < unlockMinutes) {
-                // Intra-day schedule (e.g., 14:00 to 18:00)
+                // Intra-day lock (e.g., 14:00 to 18:00)
                 if (currentMinutesOfDay in lockMinutes until unlockMinutes) {
-                    return true
+                    return "$currentDayOfWeek-${todaySchedule.lockHour}:${todaySchedule.lockMinute}"
                 }
             } else if (lockMinutes > unlockMinutes) {
-                // Overnight schedule starting today (e.g., 21:00 to 07:00 next day)
+                // Overnight lock starting today (e.g., 21:00 to 07:00 next morning)
                 if (currentMinutesOfDay >= lockMinutes) {
-                    return true
+                    return "$currentDayOfWeek-${todaySchedule.lockHour}:${todaySchedule.lockMinute}"
                 }
             } else {
-                // lockMinutes == unlockMinutes: all-day 24h lock if enabled
-                return true
+                // lockMinutes == unlockMinutes: all-day 24h lock
+                return "$currentDayOfWeek-${todaySchedule.lockHour}:${todaySchedule.lockMinute}"
             }
         }
 
@@ -71,12 +63,127 @@ object ScheduleManager {
             if (lockMinutes > unlockMinutes) {
                 // Spills into morning of current day until unlockMinutes
                 if (currentMinutesOfDay < unlockMinutes) {
-                    return true
+                    return "$previousDayOfWeek-${yesterdaySchedule.lockHour}:${yesterdaySchedule.lockMinute}"
                 }
             }
         }
 
-        return false
+        return null
+    }
+
+    /**
+     * Core pure logic to check if a specific Calendar timestamp is within active lock intervals.
+     */
+    fun isTimeInScheduledLock(now: Calendar, schedules: List<DaySchedule>): Boolean {
+        return getActiveLockWindowKey(now, schedules) != null
+    }
+
+    /**
+     * Checks whether the current time falls inside any active day's lock window,
+     * taking into account any manual PIN unlock performed during the current window.
+     */
+    fun isCurrentTimeInScheduledLock(context: Context): Boolean {
+        val prefs = PreferencesManager(context)
+        if (!prefs.isWeeklyScheduleEnabled || !prefs.isPinConfigured()) {
+            return false
+        }
+
+        val schedules = prefs.getWeeklySchedule()
+        val now = Calendar.getInstance()
+        val activeWindowKey = getActiveLockWindowKey(now, schedules) ?: return false
+
+        // If the user manually unlocked with correct PIN during this exact lock window, respect it!
+        val lastManualUnlockKey = prefs.lastManualUnlockWindowKey
+        if (lastManualUnlockKey != null && lastManualUnlockKey == activeWindowKey) {
+            Log.d(TAG, "Window $activeWindowKey is currently manually unlocked by PIN")
+            return false
+        }
+
+        return true
+    }
+
+    /**
+     * Records that the user manually unlocked the current lock window with PIN.
+     */
+    fun recordManualUnlock(context: Context) {
+        val prefs = PreferencesManager(context)
+        val now = Calendar.getInstance()
+        val schedules = prefs.getWeeklySchedule()
+        val activeWindowKey = getActiveLockWindowKey(now, schedules)
+        if (activeWindowKey != null) {
+            prefs.lastManualUnlockWindowKey = activeWindowKey
+            Log.i(TAG, "Recorded manual PIN unlock for window: $activeWindowKey")
+        }
+    }
+
+    /**
+     * Clears any active manual unlock (e.g. when user clicks "Lock Now").
+     */
+    fun clearManualUnlock(context: Context) {
+        val prefs = PreferencesManager(context)
+        prefs.clearManualUnlock()
+        Log.i(TAG, "Cleared manual unlock override")
+    }
+
+    /**
+     * Immediately locks the TV and brings LockScreenActivity to the front.
+     */
+    fun lockTv(context: Context) {
+        Log.i(TAG, "Applying SCHEDULED LOCK on TV")
+        LockStateRepository.lock(context)
+
+        val lockIntent = Intent(context, LockScreenActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                    Intent.FLAG_ACTIVITY_SINGLE_TOP or
+                    Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
+        }
+
+        try {
+            context.startActivity(lockIntent)
+        } catch (e: Throwable) {
+            Log.w(TAG, "startActivity failed: ${e.message}")
+        }
+
+        // In Android 14, post high-priority full-screen intent notification to bypass background start restrictions
+        try {
+            val pendingIntent = PendingIntent.getActivity(
+                context,
+                1002,
+                lockIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
+            val notification = NotificationCompat.Builder(context, "tv_lock_monitor_channel")
+                .setSmallIcon(R.drawable.ic_lock)
+                .setContentTitle(context.getString(R.string.app_name))
+                .setContentText(context.getString(R.string.lock_screen_title))
+                .setPriority(NotificationCompat.PRIORITY_MAX)
+                .setCategory(NotificationCompat.CATEGORY_ALARM)
+                .setFullScreenIntent(pendingIntent, true)
+                .setAutoCancel(true)
+                .build()
+            nm?.notify(1002, notification)
+        } catch (e: Throwable) {
+            Log.w(TAG, "Full screen notification failed: ${e.message}")
+        }
+    }
+
+    /**
+     * Immediately unlocks the TV and dismisses LockScreenActivity.
+     */
+    fun unlockTv(context: Context) {
+        Log.i(TAG, "Applying SCHEDULED UNLOCK on TV")
+        LockStateRepository.unlock(context)
+
+        // Clear manual unlock override when window ends
+        val prefs = PreferencesManager(context)
+        prefs.clearManualUnlock()
+
+        // Broadcast unlock to LockScreenActivity to dismiss itself immediately
+        val unlockIntent = Intent(ACTION_SCHEDULE_UNLOCK).apply {
+            setPackage(context.packageName)
+        }
+        context.sendBroadcast(unlockIntent)
     }
 
     /**
@@ -89,27 +196,24 @@ object ScheduleManager {
         }
 
         val shouldBeLocked = isCurrentTimeInScheduledLock(context)
-        Log.i(TAG, "Checking schedule: shouldBeLocked = $shouldBeLocked")
+        Log.d(TAG, "Checking schedule: shouldBeLocked = $shouldBeLocked, currentlyLocked = ${LockStateRepository.isLocked()}")
 
         if (shouldBeLocked) {
-            LockStateRepository.lock(context)
-            val intent = Intent(context, LockScreenActivity::class.java).apply {
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK or
-                        Intent.FLAG_ACTIVITY_SINGLE_TOP or
-                        Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
+            if (!LockStateRepository.isLocked()) {
+                lockTv(context)
             }
-            context.startActivity(intent)
         } else {
-            // Unlock TV if currently outside lock window
-            LockStateRepository.unlock(context)
+            if (LockStateRepository.isLocked()) {
+                unlockTv(context)
+            }
         }
 
-        // Always schedule the next transition alarm
+        // Always ensure the next transition alarm is scheduled
         scheduleNextAlarm(context)
     }
 
     /**
-     * Finds the next closest schedule transition (lock or unlock) in the upcoming 7 days
+     * Finds the next closest schedule transition (lock or unlock) in the upcoming 8 days
      * and sets an exact AlarmManager alarm.
      */
     fun scheduleNextAlarm(context: Context) {
@@ -121,9 +225,8 @@ object ScheduleManager {
 
         val schedules = prefs.getWeeklySchedule()
         val now = Calendar.getInstance()
-        var nextTriggerMillis: Long = Long.MAX_VALUE
+        val candidates = mutableListOf<Long>()
 
-        // Iterate through the next 7 days and find all enabled transition points
         for (dayOffset in 0..7) {
             val targetCal = (now.clone() as Calendar).apply {
                 add(Calendar.DAY_OF_YEAR, dayOffset)
@@ -132,18 +235,16 @@ object ScheduleManager {
             val daySched = schedules.find { it.dayOfWeek == targetDayOfWeek } ?: continue
             if (!daySched.isEnabled) continue
 
-            // Transition 1: Lock time
+            // 1. Lock time candidate
             val lockCal = (targetCal.clone() as Calendar).apply {
                 set(Calendar.HOUR_OF_DAY, daySched.lockHour)
                 set(Calendar.MINUTE, daySched.lockMinute)
                 set(Calendar.SECOND, 0)
                 set(Calendar.MILLISECOND, 0)
             }
-            if (lockCal.timeInMillis > now.timeInMillis && lockCal.timeInMillis < nextTriggerMillis) {
-                nextTriggerMillis = lockCal.timeInMillis
-            }
+            candidates.add(lockCal.timeInMillis)
 
-            // Transition 2: Unlock time
+            // 2. Unlock time candidate
             val unlockCal = (targetCal.clone() as Calendar).apply {
                 val isOvernight = daySched.lockHour > daySched.unlockHour ||
                         (daySched.lockHour == daySched.unlockHour && daySched.lockMinute > daySched.unlockMinute)
@@ -155,13 +256,31 @@ object ScheduleManager {
                 set(Calendar.SECOND, 0)
                 set(Calendar.MILLISECOND, 0)
             }
-            if (unlockCal.timeInMillis > now.timeInMillis && unlockCal.timeInMillis < nextTriggerMillis) {
-                nextTriggerMillis = unlockCal.timeInMillis
+            candidates.add(unlockCal.timeInMillis)
+        }
+
+        // Also check yesterday's unlock time if it's an overnight schedule that unlocks today
+        val currentDay = now.get(Calendar.DAY_OF_WEEK)
+        val prevDayOfWeek = if (currentDay == Calendar.SUNDAY) Calendar.SATURDAY else currentDay - 1
+        val yesterdaySched = schedules.find { it.dayOfWeek == prevDayOfWeek }
+        if (yesterdaySched != null && yesterdaySched.isEnabled) {
+            val isOvernight = yesterdaySched.lockHour > yesterdaySched.unlockHour ||
+                    (yesterdaySched.lockHour == yesterdaySched.unlockHour && yesterdaySched.lockMinute > yesterdaySched.unlockMinute)
+            if (isOvernight) {
+                val yUnlockCal = (now.clone() as Calendar).apply {
+                    set(Calendar.HOUR_OF_DAY, yesterdaySched.unlockHour)
+                    set(Calendar.MINUTE, yesterdaySched.unlockMinute)
+                    set(Calendar.SECOND, 0)
+                    set(Calendar.MILLISECOND, 0)
+                }
+                candidates.add(yUnlockCal.timeInMillis)
             }
         }
 
-        if (nextTriggerMillis != Long.MAX_VALUE) {
-            val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager
+        val nextTriggerMillis = candidates.filter { it > now.timeInMillis }.minOrNull()
+
+        if (nextTriggerMillis != null) {
+            val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
             val intent = Intent(context, ScheduleAlarmReceiver::class.java).apply {
                 action = ACTION_SCHEDULE_ALARM
             }
@@ -180,16 +299,28 @@ object ScheduleManager {
                         Intent(context, LockScreenActivity::class.java),
                         PendingIntent.FLAG_IMMUTABLE
                     )
-                    alarmManager?.setAlarmClock(
+                    alarmManager.setAlarmClock(
                         AlarmManager.AlarmClockInfo(nextTriggerMillis, showIntent),
                         pendingIntent
                     )
                 } else {
-                    alarmManager?.setExact(AlarmManager.RTC_WAKEUP, nextTriggerMillis, pendingIntent)
+                    alarmManager.setExact(AlarmManager.RTC_WAKEUP, nextTriggerMillis, pendingIntent)
                 }
-                Log.i(TAG, "Scheduled next TV lock/unlock transition at ${Calendar.getInstance().apply { timeInMillis = nextTriggerMillis }.time}")
-            } catch (e: Exception) {
-                Log.w(TAG, "Error setting alarm: ${e.message}")
+                Log.i(TAG, "Scheduled next TV lock/unlock transition at ${Date(nextTriggerMillis)}")
+            } catch (e: SecurityException) {
+                Log.w(TAG, "SecurityException setting alarmClock, falling back: ${e.message}")
+                try {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                        alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, nextTriggerMillis, pendingIntent)
+                    } else {
+                        alarmManager.set(AlarmManager.RTC_WAKEUP, nextTriggerMillis, pendingIntent)
+                    }
+                    Log.i(TAG, "Fallback scheduled alarm at ${Date(nextTriggerMillis)}")
+                } catch (e2: Throwable) {
+                    Log.e(TAG, "Failed to schedule alarm: ${e2.message}")
+                }
+            } catch (e: Throwable) {
+                Log.e(TAG, "Error setting alarm: ${e.message}")
             }
         }
     }
@@ -207,7 +338,8 @@ object ScheduleManager {
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
             alarmManager?.cancel(pendingIntent)
-        } catch (e: Exception) {
+            Log.i(TAG, "Cancelled scheduled alarms")
+        } catch (e: Throwable) {
             Log.w(TAG, "Error cancelling alarms: ${e.message}")
         }
     }

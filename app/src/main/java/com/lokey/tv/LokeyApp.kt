@@ -32,5 +32,11 @@ class LokeyApp : Application() {
             addAction("android.intent.action.DREAMING_STOPPED")
         }
         registerReceiver(screenStateReceiver, filter)
+
+        // Keep lock monitor running in foreground
+        if (preferencesManager.isWeeklyScheduleEnabled && preferencesManager.isPinConfigured()) {
+            com.lokey.tv.service.TvLockMonitorService.start(this)
+            com.lokey.tv.util.ScheduleManager.scheduleNextAlarm(this)
+        }
     }
 }
