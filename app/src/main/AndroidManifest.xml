@@ -49,6 +49,12 @@
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- Optional TV Home Launcher capability to catch Home button -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
         </activity>
 
         <!-- Initial Setup Activity (PIN Creation & Recovery) -->
@@ -70,6 +76,21 @@
             android:name=".service.TvLockMonitorService"
             android:enabled="true"
             android:exported="false" />
+
+        <!-- Device Admin Receiver for optional ADB Device Owner Kiosk lock -->
+        <receiver
+            android:name=".receiver.TvAdminReceiver"
+            android:description="@string/app_tagline"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/device_admin" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+            </intent-filter>
+        </receiver>
 
         <!-- Boot & Screen State Receivers -->
         <receiver

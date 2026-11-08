@@ -154,8 +154,12 @@ class SetupPinActivity : AppCompatActivity() {
                 val answer = input.text.toString().ifBlank { "tv" }
                 prefs.setPin(pinToSave)
                 prefs.setRecoveryAnswer(answer)
+                com.lokey.tv.data.LockStateRepository.lock(this)
 
-                startActivity(Intent(this, LockScreenActivity::class.java))
+                val intent = Intent(this, LockScreenActivity::class.java).apply {
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                }
+                startActivity(intent)
                 finish()
             }
             .show()

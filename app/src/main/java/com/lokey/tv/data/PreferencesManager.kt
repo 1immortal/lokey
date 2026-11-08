@@ -22,6 +22,7 @@ class PreferencesManager(context: Context) {
         private const val KEY_FAILED_ATTEMPTS = "failed_attempts"
         private const val KEY_LOCKOUT_UNTIL = "lockout_until_timestamp"
         private const val KEY_LOCKED_PACKAGES = "locked_packages"
+        private const val KEY_IS_LOCKED = "is_device_locked"
 
         const val MAX_FAILED_ATTEMPTS = 5
         const val COOLDOWN_SECONDS = 30
@@ -85,6 +86,10 @@ class PreferencesManager(context: Context) {
         val cleanAnswer = answer.trim().lowercase()
         return storedHash == hashString(cleanAnswer)
     }
+
+    var isLocked: Boolean
+        get() = prefs.getBoolean(KEY_IS_LOCKED, true)
+        set(value) = prefs.edit().putBoolean(KEY_IS_LOCKED, value).apply()
 
     var isBootLockEnabled: Boolean
         get() = prefs.getBoolean(KEY_BOOT_LOCK, true)

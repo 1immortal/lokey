@@ -9,11 +9,20 @@
     <string name="lock_screen_pin_incorrect">Incorrect PIN. Please try again.</string>
     <string name="lock_screen_attempts_remaining">%1$d attempts remaining</string>
     <string name="lock_screen_cooldown">Too many failed attempts. Try again in %1$d seconds.</string>
+    <string name="lock_screen_back_blocked">TV is locked! Enter your PIN to unlock.</string>
     <string name="keypad_clear">CLEAR</string>
     <string name="keypad_delete">DEL</string>
     <string name="action_unlock">Unlock</string>
     <string name="action_forgot_pin">Forgot PIN?</string>
     <string name="action_settings">Settings</string>
+
+    <!-- Dashboard (When Unlocked) -->
+    <string name="dashboard_title">Lokey TV Control Center</string>
+    <string name="dashboard_status_unlocked">TV is Unlocked</string>
+    <string name="dashboard_desc_unlocked">The TV is currently open. You can lock all access now or return to the TV Home screen.</string>
+    <string name="action_lock_now">Lock TV Now</string>
+    <string name="action_exit_home">Open TV Home</string>
+    <string name="lock_engaged_success">TV locked! All TV access is restricted until PIN is entered.</string>
 
     <!-- Setup Screen -->
     <string name="setup_title">Set Up Your TV Security PIN</string>

@@ -1,22 +1,26 @@
 package com.lokey.tv.ui.lock
 
+import android.app.ActivityManager
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.os.CountDownTimer
+import android.util.Log
 import android.view.KeyEvent
 import android.view.View
 import android.view.animation.AnimationUtils
-import android.widget.Button
 import android.widget.EditText
-import android.widget.ImageView
-import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.lokey.tv.R
 import com.lokey.tv.data.LockStateRepository
 import com.lokey.tv.data.PreferencesManager
 import com.lokey.tv.databinding.ActivityLockScreenBinding
+import com.lokey.tv.service.TvLockMonitorService
 import com.lokey.tv.ui.settings.SettingsActivity
 import com.lokey.tv.ui.setup.SetupPinActivity
 import com.lokey.tv.util.LocaleHelper
@@ -31,6 +35,11 @@ class LockScreenActivity : AppCompatActivity() {
     private val currentPin = StringBuilder()
     private val pinLength = 4
     private var cooldownTimer: CountDownTimer? = null
+
+    companion object {
+        private const val TAG = "LokeyLockScreen"
+        const val EXTRA_FORCE_LOCK = "extra_force_lock"
+    }
 
     override fun attachBaseContext(newBase: Context) {
         val preferences = PreferencesManager(newBase)
@@ -48,8 +57,14 @@ class LockScreenActivity : AppCompatActivity() {
             return
         }
 
+        // Lock TV immediately whenever Lokey is launched
+        LockStateRepository.lock(this)
+
+        // Keep foreground monitor active
+        TvLockMonitorService.start(this)
+
         // Enable show when locked on modern Android TV
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O_MR1) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
             setShowWhenLocked(true)
             setTurnScreenOn(true)
         }
@@ -57,19 +72,66 @@ class LockScreenActivity : AppCompatActivity() {
         binding = ActivityLockScreenBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        // Intercept system Back button via OnBackPressedDispatcher
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (LockStateRepository.isLocked()) {
+                    handleBackBlocked()
+                } else {
+                    handleExitToTv()
+                }
+            }
+        })
+
         setupDateDisplay()
         setupKeypadListeners()
         setupActionButtons()
-        checkLockoutStatus()
+        setupDashboardButtons()
+        updateUiState()
+    }
 
-        // Focus on button 5 (center of 3x3 keypad) for best remote D-Pad ergonomic reach
-        binding.btn5.requestFocus()
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        // If re-launched from TV menu or intent, enforce lock
+        LockStateRepository.lock(this)
+        updateUiState()
     }
 
     override fun onResume() {
         super.onResume()
-        checkLockoutStatus()
-        updatePinDots()
+        updateUiState()
+        if (LockStateRepository.isLocked()) {
+            applyLockTaskMode(true)
+            checkLockoutStatus()
+            updatePinDots()
+        }
+    }
+
+    override fun onUserLeaveHint() {
+        super.onUserLeaveHint()
+        // Prevent escaping to TV Home / Recents while locked
+        if (LockStateRepository.isLocked()) {
+            val intent = Intent(this, LockScreenActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                        Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or
+                        Intent.FLAG_ACTIVITY_SINGLE_TOP
+            }
+            startActivity(intent)
+        }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        // If someone minimized the locked activity, pull it back immediately
+        if (LockStateRepository.isLocked()) {
+            val intent = Intent(this, LockScreenActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                        Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or
+                        Intent.FLAG_ACTIVITY_SINGLE_TOP
+            }
+            startActivity(intent)
+        }
     }
 
     override fun onDestroy() {
@@ -78,37 +140,145 @@ class LockScreenActivity : AppCompatActivity() {
     }
 
     /**
-     * Intercept physical remote number buttons (0-9) and D-Pad actions.
+     * Intercept physical remote number buttons (0-9), Back button, and D-Pad actions.
      */
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
-        if (prefs.getRemainingLockoutSeconds() > 0) {
-            return super.onKeyDown(keyCode, event)
+        if (keyCode == KeyEvent.KEYCODE_BACK) {
+            if (LockStateRepository.isLocked()) {
+                handleBackBlocked()
+                return true
+            } else {
+                handleExitToTv()
+                return true
+            }
         }
 
-        when (keyCode) {
-            KeyEvent.KEYCODE_0, KeyEvent.KEYCODE_NUMPAD_0 -> { appendDigit("0"); return true }
-            KeyEvent.KEYCODE_1, KeyEvent.KEYCODE_NUMPAD_1 -> { appendDigit("1"); return true }
-            KeyEvent.KEYCODE_2, KeyEvent.KEYCODE_NUMPAD_2 -> { appendDigit("2"); return true }
-            KeyEvent.KEYCODE_3, KeyEvent.KEYCODE_NUMPAD_3 -> { appendDigit("3"); return true }
-            KeyEvent.KEYCODE_4, KeyEvent.KEYCODE_NUMPAD_4 -> { appendDigit("4"); return true }
-            KeyEvent.KEYCODE_5, KeyEvent.KEYCODE_NUMPAD_5 -> { appendDigit("5"); return true }
-            KeyEvent.KEYCODE_6, KeyEvent.KEYCODE_NUMPAD_6 -> { appendDigit("6"); return true }
-            KeyEvent.KEYCODE_7, KeyEvent.KEYCODE_NUMPAD_7 -> { appendDigit("7"); return true }
-            KeyEvent.KEYCODE_8, KeyEvent.KEYCODE_NUMPAD_8 -> { appendDigit("8"); return true }
-            KeyEvent.KEYCODE_9, KeyEvent.KEYCODE_NUMPAD_9 -> { appendDigit("9"); return true }
-            KeyEvent.KEYCODE_DEL -> { deleteLastDigit(); return true }
-            KeyEvent.KEYCODE_CLEAR -> { clearPin(); return true }
+        if (LockStateRepository.isLocked()) {
+            if (prefs.getRemainingLockoutSeconds() > 0) {
+                return super.onKeyDown(keyCode, event)
+            }
+
+            when (keyCode) {
+                KeyEvent.KEYCODE_0, KeyEvent.KEYCODE_NUMPAD_0 -> { appendDigit("0"); return true }
+                KeyEvent.KEYCODE_1, KeyEvent.KEYCODE_NUMPAD_1 -> { appendDigit("1"); return true }
+                KeyEvent.KEYCODE_2, KeyEvent.KEYCODE_NUMPAD_2 -> { appendDigit("2"); return true }
+                KeyEvent.KEYCODE_3, KeyEvent.KEYCODE_NUMPAD_3 -> { appendDigit("3"); return true }
+                KeyEvent.KEYCODE_4, KeyEvent.KEYCODE_NUMPAD_4 -> { appendDigit("4"); return true }
+                KeyEvent.KEYCODE_5, KeyEvent.KEYCODE_NUMPAD_5 -> { appendDigit("5"); return true }
+                KeyEvent.KEYCODE_6, KeyEvent.KEYCODE_NUMPAD_6 -> { appendDigit("6"); return true }
+                KeyEvent.KEYCODE_7, KeyEvent.KEYCODE_NUMPAD_7 -> { appendDigit("7"); return true }
+                KeyEvent.KEYCODE_8, KeyEvent.KEYCODE_NUMPAD_8 -> { appendDigit("8"); return true }
+                KeyEvent.KEYCODE_9, KeyEvent.KEYCODE_NUMPAD_9 -> { appendDigit("9"); return true }
+                KeyEvent.KEYCODE_DEL -> { deleteLastDigit(); return true }
+                KeyEvent.KEYCODE_CLEAR -> { clearPin(); return true }
+            }
         }
+
         return super.onKeyDown(keyCode, event)
     }
 
-    /**
-     * Prevent bypassing the lock screen via the TV remote Back button.
-     */
+    override fun onKeyUp(keyCode: Int, event: KeyEvent?): Boolean {
+        if (keyCode == KeyEvent.KEYCODE_BACK && LockStateRepository.isLocked()) {
+            return true
+        }
+        return super.onKeyUp(keyCode, event)
+    }
+
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
-        // When screen is locked, back button cannot bypass to the background app
-        moveTaskToBack(true)
+        if (LockStateRepository.isLocked()) {
+            handleBackBlocked()
+        } else {
+            handleExitToTv()
+        }
+    }
+
+    private fun handleBackBlocked() {
+        showErrorMessage(getString(R.string.lock_screen_back_blocked))
+        try {
+            val shake = AnimationUtils.loadAnimation(this, R.anim.shake)
+            binding.imgLockStatus.startAnimation(shake)
+            binding.keypadCard.startAnimation(shake)
+        } catch (e: Exception) {
+            Log.w(TAG, "Shake animation failed", e)
+        }
+    }
+
+    private fun handleExitToTv() {
+        applyLockTaskMode(false)
+        val pm = packageManager
+        val homeIntent = Intent(Intent.ACTION_MAIN).apply {
+            addCategory(Intent.CATEGORY_HOME)
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK
+        }
+        val resolveInfos = pm.queryIntentActivities(homeIntent, PackageManager.MATCH_DEFAULT_ONLY)
+        var launchedSystemHome = false
+        for (info in resolveInfos) {
+            if (info.activityInfo.packageName != packageName) {
+                val intent = pm.getLaunchIntentForPackage(info.activityInfo.packageName)
+                if (intent != null) {
+                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                    startActivity(intent)
+                    launchedSystemHome = true
+                    break
+                }
+            }
+        }
+        if (!launchedSystemHome) {
+            moveTaskToBack(true)
+        }
+        finish()
+    }
+
+    private fun applyLockTaskMode(enable: Boolean) {
+        try {
+            val am = getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
+            val isCurrentlyLocked = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                am?.lockTaskModeState != ActivityManager.LOCK_TASK_MODE_NONE
+            } else {
+                false
+            }
+
+            if (enable) {
+                if (!isCurrentlyLocked) {
+                    startLockTask()
+                }
+            } else {
+                if (isCurrentlyLocked) {
+                    stopLockTask()
+                }
+            }
+        } catch (e: Throwable) {
+            Log.w(TAG, "Screen pinning / kiosk toggle: ${e.message}")
+        }
+    }
+
+    private fun updateUiState() {
+        val isLocked = LockStateRepository.isLocked()
+
+        if (isLocked) {
+            binding.keypadCard.visibility = View.VISIBLE
+            binding.dashboardCard.visibility = View.GONE
+            binding.layoutLockActions.visibility = View.VISIBLE
+
+            binding.tvTitle.text = getString(R.string.lock_screen_title)
+            binding.tvSubtitle.text = getString(R.string.lock_screen_enter_pin)
+            binding.imgLockStatus.setImageResource(R.drawable.ic_lock)
+            binding.imgLockStatus.setColorFilter(getColor(R.color.tv_focus_stroke))
+
+            binding.btn5.requestFocus()
+        } else {
+            binding.keypadCard.visibility = View.GONE
+            binding.dashboardCard.visibility = View.VISIBLE
+            binding.layoutLockActions.visibility = View.GONE
+
+            binding.tvTitle.text = getString(R.string.dashboard_title)
+            binding.tvSubtitle.text = getString(R.string.dashboard_desc_unlocked)
+            binding.imgLockStatus.setImageResource(R.drawable.ic_lock)
+            binding.imgLockStatus.setColorFilter(getColor(R.color.tv_success))
+
+            binding.btnLockNow.requestFocus()
+        }
     }
 
     private fun setupDateDisplay() {
@@ -117,7 +287,6 @@ class LockScreenActivity : AppCompatActivity() {
     }
 
     private fun setupKeypadListeners() {
-        // Direct click listeners for virtual keypad buttons (0-9)
         val digitButtons = mapOf(
             binding.btn1 to "1", binding.btn2 to "2", binding.btn3 to "3",
             binding.btn4 to "4", binding.btn5 to "5", binding.btn6 to "6",
@@ -126,25 +295,15 @@ class LockScreenActivity : AppCompatActivity() {
         )
 
         for ((button, digit) in digitButtons) {
-            button.setOnClickListener {
-                appendDigit(digit)
-            }
+            button.setOnClickListener { appendDigit(digit) }
         }
 
-        binding.btnClear.setOnClickListener {
-            clearPin()
-        }
-
-        binding.btnDelete.setOnClickListener {
-            deleteLastDigit()
-        }
+        binding.btnClear.setOnClickListener { clearPin() }
+        binding.btnDelete.setOnClickListener { deleteLastDigit() }
     }
 
     private fun setupActionButtons() {
-        binding.btnForgotPin.setOnClickListener {
-            showForgotPinDialog()
-        }
-
+        binding.btnForgotPin.setOnClickListener { showForgotPinDialog() }
         binding.btnSettings.setOnClickListener {
             // Verify PIN before opening settings
             if (currentPin.length == pinLength && prefs.verifyPin(currentPin.toString())) {
@@ -153,6 +312,24 @@ class LockScreenActivity : AppCompatActivity() {
                 showErrorMessage(getString(R.string.lock_screen_enter_pin))
                 binding.btn5.requestFocus()
             }
+        }
+    }
+
+    private fun setupDashboardButtons() {
+        binding.btnLockNow.setOnClickListener {
+            LockStateRepository.lock(this)
+            applyLockTaskMode(true)
+            clearPin()
+            updateUiState()
+            Toast.makeText(this, R.string.lock_engaged_success, Toast.LENGTH_SHORT).show()
+        }
+
+        binding.btnExitHome.setOnClickListener {
+            handleExitToTv()
+        }
+
+        binding.btnDashboardSettings.setOnClickListener {
+            startActivity(Intent(this, SettingsActivity::class.java))
         }
     }
 
@@ -196,9 +373,11 @@ class LockScreenActivity : AppCompatActivity() {
     private fun verifyEnteredPin() {
         val entered = currentPin.toString()
         if (prefs.verifyPin(entered)) {
-            // PIN Correct! Unlock TV
-            LockStateRepository.unlock()
-            finish()
+            // PIN Correct! Unlock TV and stop screen pinning
+            LockStateRepository.unlock(this)
+            applyLockTaskMode(false)
+            clearPin()
+            updateUiState()
         } else {
             // PIN Incorrect
             showErrorState()
@@ -206,7 +385,6 @@ class LockScreenActivity : AppCompatActivity() {
     }
 
     private fun showErrorState() {
-        // Visual error state on PIN dots
         listOf(binding.dot1, binding.dot2, binding.dot3, binding.dot4).forEach {
             it.setImageResource(R.drawable.pin_dot_error)
         }

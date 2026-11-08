@@ -83,6 +83,7 @@
 
         <!-- Bottom Action Links (Forgot PIN / Settings) -->
         <LinearLayout
+            android:id="@+id/layoutLockActions"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
@@ -282,6 +283,72 @@
 
         </LinearLayout>
 
+    </androidx.cardview.widget.CardView>
+
+    <!-- Unlocked Dashboard Card (Shown when TV is unlocked) -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/dashboardCard"
+        android:layout_width="480dp"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:cardBackgroundColor="@color/tv_surface"
+        app:cardCornerRadius="@dimen/tv_card_corner_radius"
+        app:cardElevation="6dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="32dp">
+
+            <TextView
+                android:id="@+id/tvDashboardStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/dashboard_status_unlocked"
+                android:textColor="@color/tv_success"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvDashboardDesc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:text="@string/dashboard_desc_unlocked"
+                android:textColor="@color/tv_text_secondary"
+                android:textSize="15sp" />
+
+            <!-- Lock TV Now Button (Primary, focused) -->
+            <Button
+                android:id="@+id/btnLockNow"
+                style="@style/Widget.LokeyTv.PrimaryActionButton"
+                android:layout_width="match_parent"
+                android:layout_marginTop="28dp"
+                android:text="@string/action_lock_now" />
+
+            <!-- Open TV Home Button -->
+            <Button
+                android:id="@+id/btnExitHome"
+                style="@style/Widget.LokeyTv.ActionButton"
+                android:layout_width="match_parent"
+                android:layout_marginTop="16dp"
+                android:text="@string/action_exit_home" />
+
+            <!-- Settings Button -->
+            <Button
+                android:id="@+id/btnDashboardSettings"
+                style="@style/Widget.LokeyTv.ActionButton"
+                android:layout_width="match_parent"
+                android:layout_marginTop="16dp"
+                android:text="@string/action_settings" />
+
+        </LinearLayout>
     </androidx.cardview.widget.CardView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

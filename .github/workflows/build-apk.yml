@@ -50,21 +50,22 @@ jobs:
         uses: softprops/action-gh-release@v2
         if: github.ref == 'refs/heads/main'
         with:
-          tag_name: v1.0.0
-          name: "Lokey TV v1.0.0 - Android TV Screen Lock"
+          tag_name: v1.0.1
+          name: "Lokey TV v1.0.1 - Android TV Screen Lock"
           body: |
-            ### Lokey TV - Android TV Screen Lock & Parental Control APK
+            ### Lokey TV v1.0.1 - Android TV Screen Lock & Parental Control APK
             
-            - Built for Android TV / Google TV
-            - Bilingual UI: Hebrew (עברית) and English
-            - Fixed Left-To-Right (LTR) numeric keypad
-            - Remote D-Pad and physical 0-9 number key support
-            - Google Play Quality Guidelines & Policy compliant
+            - **Hardened TV Lockdown**: Traps Back button completely via `OnBackPressedDispatcher` and `onKeyDown`.
+            - **Screen Pinning / Kiosk Support**: Automatically invokes `startLockTask()` to block system navigation.
+            - **Tv Control Center**: Prominent "Lock TV Now" (נעל טלוויזיה עכשיו) button and return to TV Home.
+            - **Re-foregrounding Enforcement**: Automatically pulls Lokey back to front if minimized while locked.
+            - **Optional Device Admin / Kiosk**: Support for enterprise device owner lockdown via ADB.
+            - **Fixed LTR Keypad**: Always strictly Left-To-Right even in Hebrew RTL locale.
             
             #### Installation via ADB:
             ```bash
             adb connect <TV_IP_ADDRESS>:5555
-            adb install lokey-tv.apk
+            adb install -r lokey-tv.apk
             ```
           files: dist/lokey-tv.apk
         env:

@@ -9,11 +9,20 @@
     <string name="lock_screen_pin_incorrect">קוד שגוי. נסה שוב.</string>
     <string name="lock_screen_attempts_remaining">נותרו עוד %1$d נסיונות</string>
     <string name="lock_screen_cooldown">נסיונות שגויים רבים מדי. נסה שוב בעוד %1$d שניות.</string>
+    <string name="lock_screen_back_blocked">הטלוויזיה נעולה! הזן קוד סודי לפתיחה.</string>
     <string name="keypad_clear">איפוס</string>
     <string name="keypad_delete">מחיקה</string>
     <string name="action_unlock">ביטול נעילה</string>
     <string name="action_forgot_pin">שכחת קוד?</string>
     <string name="action_settings">הגדרות</string>
+
+    <!-- מרכז בקרה (כאשר אינה נעולה) -->
+    <string name="dashboard_title">מרכז בקרה Lokey TV</string>
+    <string name="dashboard_status_unlocked">הטלוויזיה אינה נעולה</string>
+    <string name="dashboard_desc_unlocked">הגישה לטלוויזיה פתוחה כעת. באפשרותך לנעול את הטלוויזיה ולחסום כל גישה, או לחזור למסך הבית.</string>
+    <string name="action_lock_now">🔒 נעל טלוויזיה עכשיו</string>
+    <string name="action_exit_home">🚪 חזרה למסך הבית</string>
+    <string name="lock_engaged_success">הטלוויזיה ננעלה! כל הגישה חסומה עד להקשת הקוד הנכון.</string>
 
     <!-- מסך הגדרה ראשונית -->
     <string name="setup_title">הגדרת קוד אבטחה לטלוויזיה</string>
