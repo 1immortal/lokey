@@ -13,6 +13,9 @@ class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
         val action = intent?.action ?: return
         if (action == Intent.ACTION_BOOT_COMPLETED || action == Intent.ACTION_MY_PACKAGE_REPLACED) {
+            // Keep QuickBars and Button Mapper accessibility persistent across reboots
+            com.lokey.tv.util.AccessibilityGuardian.ensureServicesEnabled(context)
+
             val prefs = PreferencesManager(context)
             if (!prefs.isPinConfigured()) return
 

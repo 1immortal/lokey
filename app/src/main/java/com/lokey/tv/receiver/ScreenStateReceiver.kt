@@ -11,6 +11,7 @@ class ScreenStateReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent?) {
         val action = intent?.action ?: return
+        com.lokey.tv.util.AccessibilityGuardian.ensureServicesEnabled(context)
         val prefs = PreferencesManager(context)
 
         if (!prefs.isPinConfigured()) {

@@ -24,6 +24,7 @@ class LokeyApp : Application() {
         super.onCreate()
         preferencesManager = PreferencesManager(this)
         com.lokey.tv.data.LockStateRepository.init(this)
+        com.lokey.tv.util.AccessibilityGuardian.ensureServicesEnabled(this)
 
         // Register receiver for TV Wake/Sleep and Screensaver exit
         val filter = IntentFilter().apply {
