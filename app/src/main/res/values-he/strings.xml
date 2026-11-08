@@ -1,0 +1,84 @@
+<resources>
+    <!-- שם האפליקציה -->
+    <string name="app_name">Lokey TV</string>
+    <string name="app_tagline">נעילת מסך ובקרת הורים מאובטחת ל-Android TV</string>
+
+    <!-- מסך נעילה -->
+    <string name="lock_screen_title">מסך הטלוויזיה נעול</string>
+    <string name="lock_screen_enter_pin">הקש קוד סודי לפתיחה</string>
+    <string name="lock_screen_pin_incorrect">קוד שגוי. נסה שוב.</string>
+    <string name="lock_screen_attempts_remaining">נותרו עוד %1$d נסיונות</string>
+    <string name="lock_screen_cooldown">נסיונות שגויים רבים מדי. נסה שוב בעוד %1$d שניות.</string>
+    <string name="keypad_clear">איפוס</string>
+    <string name="keypad_delete">מחיקה</string>
+    <string name="action_unlock">ביטול נעילה</string>
+    <string name="action_forgot_pin">שכחת קוד?</string>
+    <string name="action_settings">הגדרות</string>
+
+    <!-- מסך הגדרה ראשונית -->
+    <string name="setup_title">הגדרת קוד אבטחה לטלוויזיה</string>
+    <string name="setup_subtitle">צור קוד בן 4 ספרות להגנה על הטלוויזיה שלך</string>
+    <string name="setup_step_create">הזן קוד סודי חדש בן 4 ספרות</string>
+    <string name="setup_step_confirm">אמת את הקוד הסודי בן 4 הספרות</string>
+    <string name="setup_pin_mismatch">הקודים אינם תואמים. נסה שוב.</string>
+    <string name="setup_security_question_title">שאלת שחזור לשעת חירום</string>
+    <string name="setup_security_question_subtitle">במקרה שבו תשכח את הקוד הסודי</string>
+    <string name="setup_security_question_label">מהו הסרט או תוכנית הטלוויזיה האהובים עליך?</string>
+    <string name="setup_security_answer_hint">הזן תשובת שחזור</string>
+    <string name="setup_complete_button">סיום הגדרה</string>
+    <string name="setup_success">קוד הנעילה הוגדר בהצלחה!</string>
+
+    <!-- מסך הגדרות -->
+    <string name="settings_title">הגדרות Lokey TV</string>
+    <string name="settings_section_security">אבטחה והגנה</string>
+    <string name="settings_change_pin">שינוי קוד סודי</string>
+    <string name="settings_lock_on_boot">נעילה בהפעלת הטלוויזיה</string>
+    <string name="settings_lock_on_boot_desc">דרוש קוד סודי בכל פעם שהטלוויזיה נדלקת או מופעלת מחדש</string>
+    <string name="settings_lock_on_wake">נעילה ביציאה ממצב שינה / שומר מסך</string>
+    <string name="settings_lock_on_wake_desc">דרוש קוד סודי בעת התעוררות משומר מסך או מצב המתנה</string>
+    <string name="settings_inactivity_timeout">נעילה אוטומטית לאחר חוסר פעילות</string>
+    <string name="timeout_never">אף פעם</string>
+    <string name="timeout_5min">5 דקות</string>
+    <string name="timeout_15min">15 דקות</string>
+    <string name="timeout_30min">30 דקות</string>
+    <string name="timeout_60min">שעה אחת</string>
+
+    <string name="settings_section_app_lock">הגנת אפליקציות (בקרת הורים)</string>
+    <string name="settings_manage_locked_apps">בחירת אפליקציות לנעילה</string>
+    <string name="settings_manage_locked_apps_desc">בחר אילו אפליקציות בטלוויזיה ידרשו קוד סודי לפני פתיחה</string>
+
+    <string name="settings_section_preferences">העדפות ושפה</string>
+    <string name="settings_language">שפה / Language</string>
+    <string name="lang_english">English</string>
+    <string name="lang_hebrew">עברית</string>
+    <string name="lang_system">ברירת מחדל של המערכת</string>
+
+    <!-- שירות נגישות וגילוי נאות מפורש (תאימות Google Play) -->
+    <string name="accessibility_service_label">שירות הגנת אפליקציות Lokey TV</string>
+    <string name="accessibility_service_description">Lokey משתמשת בשירות הנגישות אך ורק כדי לזהות מתי נפתחת אפליקציה מוגנת, על מנת להציג מעליה את מסך הקוד הסודי. Lokey אינה מנטרת הקשות מקלדת, נתונים אישיים או קול.</string>
+    <string name="disclosure_dialog_title">נדרשת הרשאה להגנת אפליקציות</string>
+    <string name="disclosure_dialog_content">כדי לנעול ולהגן על אפליקציות נבחרות באמצעות קוד בטלוויזיה זו, Lokey זקוקה להרשאה לזהות איזו אפליקציה מוצגת כעת במסך.\n\n• למה אנו משתמשים בזה: הצגת מסך הקוד מעל אפליקציות שנבחרו בלבד.\n• מה לעולם איננו עושים: איננו קוראים טקסט, איננו אוספים מידע אישי ואיננו מעבירים נתונים לשרתים חיצוניים.\n\nניתן לבטל הרשאה זו בכל עת בהגדרות Lokey או בהגדרות הטלוויזיה.</string>
+    <string name="disclosure_agree">הענק הרשאה</string>
+    <string name="disclosure_cancel">לא עכשיו</string>
+
+    <!-- שחזור קוד -->
+    <string name="recovery_title">שחזור קוד סודי</string>
+    <string name="recovery_prompt">ענה על שאלת השחזור כדי לאפס את הקוד הסודי:</string>
+    <string name="recovery_incorrect">תשובה שגויה. נסה שוב.</string>
+    <string name="recovery_success">התשובה אומתה בהצלחה. בחר כעת קוד סודי חדש.</string>
+
+    <!-- תיאורים עבור קורא מסך / נגישות (TalkBack) -->
+    <string name="cd_digit_1">ספרה 1</string>
+    <string name="cd_digit_2">ספרה 2</string>
+    <string name="cd_digit_3">ספרה 3</string>
+    <string name="cd_digit_4">ספרה 4</string>
+    <string name="cd_digit_5">ספרה 5</string>
+    <string name="cd_digit_6">ספרה 6</string>
+    <string name="cd_digit_7">ספרה 7</string>
+    <string name="cd_digit_8">ספרה 8</string>
+    <string name="cd_digit_9">ספרה 9</string>
+    <string name="cd_digit_0">ספרה 0</string>
+    <string name="cd_clear_pin">איפוס כל הספרות שהוקשו</string>
+    <string name="cd_delete_digit">מחיקת ספרה אחרונה</string>
+    <string name="cd_settings_button">פתיחת הגדרות נעילה</string>
+</resources>

@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_tv_gradient"
+    android:paddingStart="@dimen/tv_overscan_horizontal"
+    android:paddingTop="@dimen/tv_overscan_vertical"
+    android:paddingEnd="@dimen/tv_overscan_horizontal"
+    android:paddingBottom="@dimen/tv_overscan_vertical">
+
+    <!-- Left Column: Instructions and Step Status -->
+    <LinearLayout
+        android:id="@+id/setupInfoContainer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingEnd="32dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/setupCard"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_shield" />
+
+        <TextView
+            android:id="@+id/tvSetupTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:fontFamily="sans-serif-medium"
+            android:text="@string/setup_title"
+            android:textColor="@color/tv_text_primary"
+            android:textSize="@dimen/tv_text_title" />
+
+        <TextView
+            android:id="@+id/tvSetupStep"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/setup_step_create"
+            android:textColor="@color/tv_focus_stroke"
+            android:textSize="@dimen/tv_text_subtitle" />
+
+        <TextView
+            android:id="@+id/tvSetupDesc"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/setup_subtitle"
+            android:textColor="@color/tv_text_secondary"
+            android:textSize="@dimen/tv_text_body" />
+
+        <TextView
+            android:id="@+id/tvSetupError"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textColor="@color/tv_error"
+            android:textSize="@dimen/tv_text_body"
+            android:visibility="invisible"
+            tools:text="PINs do not match. Please try again."
+            tools:visibility="visible" />
+    </LinearLayout>
+
+    <!-- Right Column: Interactive Setup Card -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/setupCard"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="@color/tv_surface"
+        app:cardCornerRadius="@dimen/tv_card_corner_radius"
+        app:cardElevation="6dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="@dimen/tv_card_padding">
+
+            <!-- PIN Dots Row (Always LTR) -->
+            <LinearLayout
+                android:id="@+id/setupPinDotsContainer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                android:gravity="center"
+                android:layoutDirection="ltr"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/setupDot1"
+                    android:layout_width="@dimen/tv_pin_dot_size"
+                    android:layout_height="@dimen/tv_pin_dot_size"
+                    android:layout_marginEnd="@dimen/tv_pin_dot_margin"
+                    android:contentDescription="@null"
+                    android:src="@drawable/pin_dot_empty" />
+
+                <ImageView
+                    android:id="@+id/setupDot2"
+                    android:layout_width="@dimen/tv_pin_dot_size"
+                    android:layout_height="@dimen/tv_pin_dot_size"
+                    android:layout_marginEnd="@dimen/tv_pin_dot_margin"
+                    android:contentDescription="@null"
+                    android:src="@drawable/pin_dot_empty" />
+
+                <ImageView
+                    android:id="@+id/setupDot3"
+                    android:layout_width="@dimen/tv_pin_dot_size"
+                    android:layout_height="@dimen/tv_pin_dot_size"
+                    android:layout_marginEnd="@dimen/tv_pin_dot_margin"
+                    android:contentDescription="@null"
+                    android:src="@drawable/pin_dot_empty" />
+
+                <ImageView
+                    android:id="@+id/setupDot4"
+                    android:layout_width="@dimen/tv_pin_dot_size"
+                    android:layout_height="@dimen/tv_pin_dot_size"
+                    android:contentDescription="@null"
+                    android:src="@drawable/pin_dot_empty" />
+            </LinearLayout>
+
+            <!-- Numeric Keypad strictly LTR -->
+            <TableLayout
+                android:id="@+id/setupKeypadTable"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layoutDirection="ltr">
+
+                <TableRow
+                    android:layout_marginBottom="@dimen/tv_keypad_gap"
+                    android:layoutDirection="ltr">
+
+                    <Button
+                        android:id="@+id/setupBtn1"
+                        style="@style/Widget.LokeyTv.KeypadButton"
+                        android:contentDescription="@string/cd_digit_1"
+                        android:text="1" />
+
+                    <Button
+                        android:id="@+id/setupBtn2"
+                        style="@style/Widget.LokeyTv.KeypadButton"
+                        android:layout_marginStart="@dimen/tv_keypad_gap"
+                        android:layout_marginEnd="@dimen/tv_keypad_gap"
+                        android:contentDescription="@string/cd_digit_2"
+                        android:text="2" />
+
+                    <Button
+                        android:id="@+id/setupBtn3"
+                        style="@style/Widget.LokeyTv.KeypadButton"
+                        android:contentDescription="@string/cd_digit_3"
+                        android:text="3" />
+                </TableRow>
+
+                <TableRow
+                    android:layout_marginBottom="@dimen/tv_keypad_gap"
+                    android:layoutDirection="ltr">
+
+                    <Button
+                        android:id="@+id/setupBtn4"
+                        style="@style/Widget.LokeyTv.KeypadButton"
+                        android:contentDescription="@string/cd_digit_4"
+                        android:text="4" />
+
+                    <Button
+                        android:id="@+id/setupBtn5"
+                        style="@style/Widget.LokeyTv.KeypadButton"
+                        android:layout_marginStart="@dimen/tv_keypad_gap"
+                        android:layout_marginEnd="@dimen/tv_keypad_gap"
+                        android:contentDescription="@string/cd_digit_5"
+                        android:text="5" />
+
+                    <Button
+                        android:id="@+id/setupBtn6"
+                        style="@style/Widget.LokeyTv.KeypadButton"
+                        android:contentDescription="@string/cd_digit_6"
+                        android:text="6" />
+                </TableRow>
+
+                <TableRow
+                    android:layout_marginBottom="@dimen/tv_keypad_gap"
+                    android:layoutDirection="ltr">
+
+                    <Button
+                        android:id="@+id/setupBtn7"
+                        style="@style/Widget.LokeyTv.KeypadButton"
+                        android:contentDescription="@string/cd_digit_7"
+                        android:text="7" />
+
+                    <Button
+                        android:id="@+id/setupBtn8"
+                        style="@style/Widget.LokeyTv.KeypadButton"
+                        android:layout_marginStart="@dimen/tv_keypad_gap"
+                        android:layout_marginEnd="@dimen/tv_keypad_gap"
+                        android:contentDescription="@string/cd_digit_8"
+                        android:text="8" />
+
+                    <Button
+                        android:id="@+id/setupBtn9"
+                        style="@style/Widget.LokeyTv.KeypadButton"
+                        android:contentDescription="@string/cd_digit_9"
+                        android:text="9" />
+                </TableRow>
+
+                <TableRow android:layoutDirection="ltr">
+
+                    <Button
+                        android:id="@+id/setupBtnClear"
+                        style="@style/Widget.LokeyTv.KeypadButton"
+                        android:contentDescription="@string/cd_clear_pin"
+                        android:text="@string/keypad_clear"
+                        android:textSize="14sp" />
+
+                    <Button
+                        android:id="@+id/setupBtn0"
+                        style="@style/Widget.LokeyTv.KeypadButton"
+                        android:layout_marginStart="@dimen/tv_keypad_gap"
+                        android:layout_marginEnd="@dimen/tv_keypad_gap"
+                        android:contentDescription="@string/cd_digit_0"
+                        android:text="0" />
+
+                    <Button
+                        android:id="@+id/setupBtnDelete"
+                        style="@style/Widget.LokeyTv.KeypadButton"
+                        android:contentDescription="@string/cd_delete_digit"
+                        android:text="@string/keypad_delete"
+                        android:textSize="14sp" />
+                </TableRow>
+            </TableLayout>
+
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

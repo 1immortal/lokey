@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Base Lokey TV Theme -->
+    <style name="Theme.LokeyTv" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@drawable/bg_tv_gradient</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:colorBackground">@color/tv_background</item>
+        <item name="android:textColorPrimary">@color/tv_text_primary</item>
+        <item name="android:textColorSecondary">@color/tv_text_secondary</item>
+        <item name="colorPrimary">@color/tv_accent</item>
+        <item name="colorAccent">@color/tv_focus_stroke</item>
+        <item name="android:windowHardwareAccelerated">true</item>
+    </style>
+
+    <!-- TV Keypad Button Style with D-Pad Focus Support -->
+    <style name="Widget.LokeyTv.KeypadButton" parent="Widget.AppCompat.Button">
+        <item name="android:layout_width">@dimen/tv_keypad_button_width</item>
+        <item name="android:layout_height">@dimen/tv_keypad_button_height</item>
+        <item name="android:background">@drawable/btn_keypad_selector</item>
+        <item name="android:textColor">@color/tv_text_primary</item>
+        <item name="android:textSize">@dimen/tv_text_keypad</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+        <item name="android:soundEffectsEnabled">true</item>
+        <item name="android:stateListAnimator">@animator/tv_button_focus_animator</item>
+    </style>
+
+    <!-- TV Action Button Style (Clear, Delete, Settings) -->
+    <style name="Widget.LokeyTv.ActionButton" parent="Widget.AppCompat.Button">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">52dp</item>
+        <item name="android:background">@drawable/btn_action_selector</item>
+        <item name="android:textColor">@color/tv_text_primary</item>
+        <item name="android:textSize">@dimen/tv_text_button</item>
+        <item name="android:paddingStart">24dp</item>
+        <item name="android:paddingEnd">24dp</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+        <item name="android:soundEffectsEnabled">true</item>
+        <item name="android:stateListAnimator">@animator/tv_button_focus_animator</item>
+    </style>
+
+</resources>
